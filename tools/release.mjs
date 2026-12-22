@@ -5,15 +5,16 @@ const root=new URL('../',import.meta.url),rd=p=>fs.readFileSync(new URL(p,root),
 const load=(p,n)=>vm.runInNewContext(rd(p)+';'+n);
 let reg=rd('subjects.js'),bad=0;const fail=(...a)=>{bad++;console.log('ERROR',...a)};
 const list=load('subjects.js','SUBJECTS').map(s=>s.id);
-for(const id of[...list,'template']){const s=load(id+'/data.js','SUBJECT');let n=0;const ids=new Set();
+for(const id of[...list,'template']){const s=load(id+'/data.js','SUBJECT');let n=0,x=0;const ids=new Set();
  if(s.id!=id)fail(id,'id does not match its folder');
- for(const t of s.lessons){if(ids.has(t.id))fail(id,'repeated lesson id',t.id);ids.add(t.id);if(!s.parts[t.b-1])fail(id,t.id,'unknown part',t.b);const seen=new Set();
+ for(const t of s.lessons){if(ids.has(t.id))fail(id,'repeated lesson id',t.id);ids.add(t.id);if(['map','faseeh','quiz','result'].includes(t.id))fail(id,'reserved lesson id',t.id);if(!s.parts[t.b-1])fail(id,t.id,'unknown part',t.b);const seen=new Set();
+  for(const l of(t.x||'').split('\n').filter(Boolean)){const p=l.split('|');x++;if(p.length!=4||!/^[^\[]*\[[^\]]+\][^\[]*$/.test(p[0])||!t.R[p[3]]||new Set([p[1],...p[2].split(';')]).size<3)fail(id,t.id,'check the find-the-mistake line:',l)}
   for(const k of['m','w'])for(const l of(t[k]||'').split('\n').filter(Boolean)){n++;const p=l.split('|');
    if(p.length!=4){fail(id,t.id,'needs 4 fields:',l);continue}
    if(p[0].split('_').length>2)fail(id,t.id,'more than one gap:',l);if(!t.R[p[3]])fail(id,t.id,'unknown rule:',l);
    if(seen.has(k+p[0]))fail(id,t.id,'repeated:',l);seen.add(k+p[0]);
    if(k=='m'){const o=[p[1],...p[2].split(';')];if(new Set(o).size!=o.length||o.length<2)fail(id,t.id,'check the options:',l)}else if(!p[2])fail(id,t.id,'no answer:',l)}}
- console.log(id,s.lessons.length,'lessons',n,'questions');
+ console.log(id,s.lessons.length,'lessons',n,'questions',x,'find the mistake');
  reg=reg.replace(new RegExp(`(\\{id:'${id}'.*?lessons:)\\d+(,questions:)\\d+`),`$1${s.lessons.length}$2${n}`)}
 if(bad){console.log(bad,'problem(s). Nothing was changed.');process.exit(1)}
 wr('subjects.js',reg);const pages=['index.html','template/index.html',...list.map(i=>i+'/index.html')];

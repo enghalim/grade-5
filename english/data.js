@@ -28,6 +28,9 @@ Some children _ sports after school.|play|playing;plays;is playing|p
 My brother and I _ TV in the evening.|watch|watches;watching;is watching|we
 She _ her teeth every day.|brushes|brush;is brushing;brushed|es
 The girl _ healthy food every day.|eats|eating;eat;is eating|s`,
+x:`My brother [go] to school by bus.|goes|going;gone|es
+The girls [plays] in the garden every day.|play|playing;is playing|p
+My sister [studys] maths every night.|studies|study;studying|y`,
 w:`The baby _ when he is hungry.|cry|cries|y
 Omar _ to the library after school.|go|goes|es
 My friends _ in a tall building.|live|live|p
@@ -67,6 +70,9 @@ Adam _ helpful at home. He helps his mom and dad.|is usually|usually is;never is
 Big fish _ smaller fish.|often eat|eat often;are often;often are|b
 We _ go to the beach in winter because it is cold.|never|always;usually;often|nv
 Owls are active at night. They _ for food then.|usually hunt|hunt usually;never hunt;hunt never|b`,
+x:`We [go always] to the beach in summer.|always go|are always go;going always|b
+Dina [always is] happy.|is always|always are;are always|be
+Fish [always] walk on land.|never|usually;often|nv`,
 w:`We _ our room on Saturdays.|clean usually|usually clean|b
 My cat _ hungry.|always is|is always|be
 The baby _ at night.|cries often|often cries|b
@@ -127,6 +133,9 @@ We need _ eggs to make the cake.|some|a;an;any|s
 They don't have _ rice in the kitchen.|any|an;a;some|n
 _ fast food every day is an unhealthy habit.|Eating|Baking;Frying;Grilling|v1
 My mother _ me up early every day.|wakes|makes;gives;drives|v2`,
+x:`I ate [a] orange.|an|many;any|an
+She doesn't have [some] milk.|any|a;an|n
+We bought [a] apples.|some|an;any|s`,
 w:`Hady has _ new kite.|an|a|a
 Would you like _ dates?|any|some|o
 There _ any buses today.|isn't|aren't|ar
@@ -181,6 +190,9 @@ My friends _ happy and pleased in my birthday party last week.|were|did;are;have
 My mother didn't _ to the market yesterday.|go|went;goes;going|inf
 Three months ago, they _ a new school in my city.|built|building;builds;build|ir
 Yesterday, they went to the café and _ fresh juice.|drank|drinks;drink;drinking|ir`,
+x:`They [goed] to the zoo yesterday.|went|go;goes|ir
+Did you [saw] the moon last night?|see|seen;seeing|inf
+We [was] at home last night.|were|is;are|wr`,
 w:`I _ my grandmother last Friday.|help|helped|ed
 Seif _ a letter two days ago.|write|wrote|ir
 _ you hear that noise last night?|Do|did|did
@@ -226,6 +238,9 @@ We usually play football _ 5 p.m.|at|on|t
 I see them more _ summer.|in|on|i
 I go to the beach _ July.|in|at|i
 I celebrate my birthday _ August 14th.|on|in|o`,
+x:`My party is [in] Friday.|on|at;under|o
+I wake up [on] 7 o'clock.|at|in;under|t
+It is cold [at] winter.|in|on;under|i`,
 w:`I brush my teeth _ the morning.|on|in|i
 The stars shine _ night.|in|at|t
 School starts _ September 20th.|in|on|o
@@ -249,6 +264,9 @@ R:{"er":["الصفة قصيرة. بنزوّد إيه في آخرها وإحنا 
 m:`An elephant is _ than a mouse.|heavier|heavy;heavyer;more heavy|y
 A lemon is _ than a peach.|smaller|small;more small;smallest|er
 My soup is hotter _ yours.|than|then;that;the|th`,
+x:`A horse is [biger] than a dog.|bigger|big;more big|db
+This bag is [expensiver] than that one.|more expensive|expensive;most expensive|mo
+Your drawing is [gooder] than mine.|better|good;more good|g`,
 w:`The sun is _ than the moon.|hot|hotter|db
 A plane is _ than a train.|fast|faster|er
 This puzzle is _ than that one.|difficult|more difficult;less difficult|mo
@@ -313,6 +331,9 @@ Sinai is the place _ mangrove trees grow.|where|when;who;which|r
 The teacher _ teaches us science is kind.|who|when;which;where|h
 I have a cat _ is white.|which|when;where;who|w
 This is the house _ my grandma lives.|where|who;when;which|r`,
+x:`The man [which] drives the bus is kind.|who|where;when|h
+I have a toy [who] makes noise.|which|where;when|w
+This is the room [which] we sleep.|where|who;what|r`,
 w:``},
 
 {id:'lw',badge:"so",b:2,t:"and / but / because / so",ar:"أدوات الربط",
@@ -344,12 +365,15 @@ I was hungry, _ I ate a sandwich.|so|and;but;because|s
 We protect the sea _ fish live in it.|because|and;so;but|c
 My sister is short, _ I am tall.|but|because;so;and|b
 The test was easy, _ I got full marks.|so|and;but;because|s`,
+x:`I was very thirsty, [because] I drank water.|so|but;or|s
+I like cats, [so] I don't like snakes.|but|because;or|b
+She is crying [so] she lost her doll.|because|but;or|c`,
 w:``},
 
 {id:'mv',badge:"can",b:2,t:"will / can / might / must",ar:"الأفعال الناقصة",
 rows:[["I will call you tonight.","will للمستقبل الأكيد"],["Ducks can swim.","can للقدرة: يقدر"],["We might be late.","might للاحتمال: يمكن"],["You must stop at a red light.","must للضرورة: لازم"],["must stop","بعدها المصدر من غير to"]],
 tip:"might واحد متردد دايمًا يقول «يمكن»، و must زي ماما: «لازم يعني لازم»!",
-R:{"mu":["ده قانون أو حاجة ضرورية؟","حاجة ضرورية ولازم تتعمل: must."],"ca":["بنتكلم عن حاجة يقدروا يعملوها؟","قدرة: can."],"cn":["يقدروا يعملوا كده ولا مايقدروش؟","مايقدروش: can’t."],"mi":["اللي بيتكلم مش متأكد. أنهي كلمة معناها «يمكن»؟","احتمال مش أكيد: might."],"wi":["كلام عن المستقبل، وهو أكيد أو وعد.","مستقبل أكيد أو وعد: will."],"mn":["ده حاجة تنفع ولا ممنوعة؟","حاجة ممنوعة: must not."],"de":["بعد رحلة طويلة إحنا شبه متأكدين إن الواحد تعبان.","must هنا معناها «أكيد إنت تعبان»."]},
+R:{"bs":["الفعل ده ورا can أو must. ييجي بشكله العادي ولا بزيادة؟", "بعد can و must الفعل بييجي في المصدر، من غير s ومن غير to."],"mu":["ده قانون أو حاجة ضرورية؟","حاجة ضرورية ولازم تتعمل: must."],"ca":["بنتكلم عن حاجة يقدروا يعملوها؟","قدرة: can."],"cn":["يقدروا يعملوا كده ولا مايقدروش؟","مايقدروش: can’t."],"mi":["اللي بيتكلم مش متأكد. أنهي كلمة معناها «يمكن»؟","احتمال مش أكيد: might."],"wi":["كلام عن المستقبل، وهو أكيد أو وعد.","مستقبل أكيد أو وعد: will."],"mn":["ده حاجة تنفع ولا ممنوعة؟","حاجة ممنوعة: must not."],"de":["بعد رحلة طويلة إحنا شبه متأكدين إن الواحد تعبان.","must هنا معناها «أكيد إنت تعبان»."]},
 m:`You _ wear a seat belt in the car. It is the law.|must|can't;won't;might|mu
 A cheetah _ run very fast.|can|must;can't;might not|ca
 I don't know yet. I _ have pizza or pasta.|might|must;can't;won't|mi
@@ -375,12 +399,15 @@ Baby birds _ fly yet.|can't|will;must;might|cn
 You _ be tired after the long trip.|must|don't;won't;can't|de
 She _ come, but I am not sure.|might|can't;won't;must|mi
 Students _ listen to the teacher.|must|can't;won't;might|mu`,
+x:`He can [swims] very fast.|swim|swimming;to swim|bs
+You must [to listen] to your teacher.|listen|listens;listening|bs
+Babies [must] drive cars.|can't|will;might|cn`,
 w:``},
 
 {id:'pb',badge:"did",b:2,t:"Past simple 2",ar:"الماضي البسيط 2",
 rows:[["We painted the wall last month.","الفعل في التصريف التاني"],["They didn’t sleep.","النفي: didn’t + المصدر"],["Did you see the rainbow?","السؤال: Did + الفاعل + المصدر"],["yesterday, last week, ago, in 2010","كلمات بتقول إن ده ماضي"]],
 tip:"لو شفتي yesterday أو last أو ago، اركبي آلة الزمن وارجعي للماضي!",
-R:{"ed":["دوّري على كلمة الوقت: ده ماضي، والفعل منتظم.","ماضي بفعل منتظم: آخره ed."],"ir":["الدرس ده عن الماضي، والفعل شاذ. إيه التصريف التاني بتاعه؟","فعل شاذ في التصريف التاني."],"did":["سؤال في الماضي بفعل عادي. إيه المساعد؟","سؤال في الماضي: did."],"dn":["نفي في الماضي، والفعل اللي بعده في المصدر.","نفي في الماضي: didn’t."],"ws":["فعل be في الماضي مع مفرد.","مع المفرد: was."],"wr":["فعل be في الماضي مع جمع.","مع الجمع: were."]},
+R:{"in":["قبل الفعل فيه didn’t. الفعل يرجع لإيه؟", "بعد didn’t الفعل بييجي في المصدر."],"ed":["دوّري على كلمة الوقت: ده ماضي، والفعل منتظم.","ماضي بفعل منتظم: آخره ed."],"ir":["الدرس ده عن الماضي، والفعل شاذ. إيه التصريف التاني بتاعه؟","فعل شاذ في التصريف التاني."],"did":["سؤال في الماضي بفعل عادي. إيه المساعد؟","سؤال في الماضي: did."],"dn":["نفي في الماضي، والفعل اللي بعده في المصدر.","نفي في الماضي: didn’t."],"ws":["فعل be في الماضي مع مفرد.","مع المفرد: was."],"wr":["فعل be في الماضي مع جمع.","مع الجمع: were."]},
 m:`We _ our old bikes last weekend.|cleaned|cleans;cleaning;clean|ed
 Mum _ a red scarf yesterday.|wore|wears;wearing;wear|ir
 He _ finish his soup last night.|didn't|doesn't;isn't;don't|dn
@@ -406,6 +433,9 @@ I _ eat fish last night.|didn't|doesn't;don't;wasn't|dn
 Where _ you go last summer?|did|do;does;are|did
 The children _ in the sand for an hour.|played|plays;playing;play|ed
 He _ the news on the internet yesterday.|found|finds;find;finding|ir`,
+x:`She didn't [came] to the party.|come|comes;coming|in
+I [buyed] a ball last week.|bought|buy;buys|ir
+Where [do] you go last night?|did|does;are|did`,
 w:``},
 
 {id:'pp',badge:"have",b:2,t:"Present perfect",ar:"المضارع التام",
@@ -437,6 +467,9 @@ He has _ been to Africa.|never|ago;last year;yesterday|nv
 I have _ the film three times.|watched|watching;watch;watches|p3
 They _ not visited the museum yet.|have|has;did;do|hv
 _ she finished her work?|Has|Did;Do;Have|hs`,
+x:`She [have] finished her lunch.|has|having;is|hs
+I have [ate] my sandwich.|eaten|eat;eating|p3
+We have lived here [since] ten years.|for|ago;from|fo`,
 w:``},
 
 {id:'c1',badge:"will",b:2,t:"First conditional",ar:"الحالة الشرطية الأولى",
@@ -468,6 +501,9 @@ I _ you if I finish my work early.|will call|calling;called;calls|w
 If he _ the bus, he will be late.|misses|missed;will miss;missing|ps
 They will visit the mine if they _ time.|have|had;will have;having|p
 If we cut down the trees, the birds _ homes.|will lose|losing;loses;lost|w`,
+x:`If it [will rain], we will stay at home.|rains|rained;raining|ps
+If you study, you [passed] the exam.|will pass|passing;passes|w
+If she [come] early, we will play.|comes|came;coming|ps`,
 w:``},
 
 {id:'c2',badge:"would",b:2,t:"Second conditional",ar:"الحالة الشرطية الثانية",
@@ -499,6 +535,9 @@ If she _ my address, she would write to me.|knew|knows;knowing;will know|p
 I would be happy if I _ the competition.|won|winning;win;will win|p
 If they _ harder, they would finish early.|worked|work;will work;working|p
 If I found gold, I _ it to the museum.|would give|will give;gave;giving|w`,
+x:`If I [am] a fish, I would live in the sea.|were|be;will be|we
+If I had a million pounds, I [will buy] a ship.|would buy|buying;buys|w
+If he [has] wings, he would fly.|had|have;having|p`,
 w:``},
 
 {id:'rs',badge:"“ ”",b:2,t:"Reported speech",ar:"الكلام غير المباشر",
@@ -528,6 +567,9 @@ He _ me that the museum was closed.|told|tells;say;said|to
 "I am a doctor," he said. He said he _ a doctor.|was|is;are;were|ws
 "I don't like fish," said Hoda. Hoda said she _ like fish.|didn't|doesn't;don't;wasn't|dn
 "I can play the guitar," said Ziad. Ziad said he _ play the guitar.|could|will;would;can|c`,
+x:`Ali said he [is] hungry.|was|are;were|ws
+Mona [said] me that she was ill.|told|says;say|to
+Omar said he [can] swim.|could|will;is|c`,
 w:``},
 
 {id:'qt',badge:"…?",b:2,t:"Question tags",ar:"الأسئلة المذيلة",
@@ -559,5 +601,8 @@ Cars are made of metal, _?|aren't they|doesn't it;isn't it;don't they|neg
 You don't like cats, _ you?|do|are;will;don't|pos
 The weather is fine today, _ it?|isn't|does;is;can|neg
 We will be in grade six next year, _ we?|won't|will;don't;aren't|neg`,
+x:`She is clever, [is] she?|isn't|doesn't;hasn't|neg
+You like tea, [aren't] you?|don't|isn't;doesn't|d
+He can't swim, [can't] he?|can|does;is|pos`,
 w:``}
 ]};

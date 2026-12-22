@@ -8,7 +8,7 @@ Free review games for Grade 5, with hints and explanations in Arabic. Plain HTML
 | --- | --- |
 | `subjects.js` | The list of subjects on the home page |
 | `english/` | One folder per subject: `data.js` holds its lessons and questions |
-| `assets/app.js`, `assets/app.css`, `assets/camel.js` | The game, design and character that every subject shares |
+| `assets/app.js`, `assets/app.css`, `assets/camel.js`, `assets/map.js` | The game, design and character that every subject shares |
 | `template/` | A small working subject to copy |
 | `tools/release.mjs` | Checks all questions, updates totals and refreshes browser caches |
 
@@ -26,6 +26,8 @@ One question per line. `_` marks the gap; a question without `_` is asked as it 
 
 - `m` (choose): `sentence|answer|wrong;wrong;wrong|rule`
 - `w` (write): `sentence|word in brackets, or empty|accepted answer;another|rule`
+
+- `x` (find the mistake, optional): `sentence with the [wrong] word|answer|wrong;wrong|rule`
 
 `rule` is a code in the lesson's `R`, which holds `[hint, explanation]`.
 Add new questions at the end of a list and never reuse a lesson `id`, because saved progress follows their order.

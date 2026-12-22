@@ -1,16 +1,38 @@
-// Faseeh the camel. m = idle | happy | sad, gifts = how many accessories are won (0 to 5)
-function camel(m='idle',gifts=0){const h=i=>gifts>i;
-return `<svg class="camel" viewBox="0 0 200 200" role="img" aria-label="الجمل فصيح">
-<path d="M62 200Q70 150 66 110H134Q130 150 142 200Z" fill="#c98a4b"/><path d="M112 110H134Q130 150 142 200H118Q110 150 112 110Z" fill="#a96d33"/>
-<ellipse cx="42" cy="56" rx="19" ry="10" transform="rotate(24 42 56)" fill="#c98a4b"/><ellipse cx="158" cy="56" rx="19" ry="10" transform="rotate(-24 158 56)" fill="#a96d33"/><ellipse cx="43" cy="57" rx="11" ry="5" transform="rotate(24 43 57)" fill="#f0b9a0"/>
+// The characters. m = idle | happy | sad | sleep. wear = list of item names from ITEMS.
+const camelHead=(m,h)=>`<ellipse cx="42" cy="56" rx="19" ry="10" transform="rotate(24 42 56)" fill="#c98a4b"/><ellipse class="ear" cx="158" cy="56" rx="19" ry="10" transform="rotate(-24 158 56)" fill="#a96d33"/><ellipse cx="43" cy="57" rx="11" ry="5" transform="rotate(24 43 57)" fill="#f0b9a0"/>
 <path d="M54 74Q54 30 100 30T146 74Q146 112 100 114T54 74Z" fill="#dba15f"/><path d="M118 33Q146 42 146 74Q146 112 100 114Q132 100 118 33Z" fill="#c98a4b"/>
-${h(2)||h(4)?'':'<path d="M78 36Q74 14 90 24Q94 6 104 22Q118 8 116 26Q130 20 122 38Q100 26 78 36Z" fill="#7a4a20"/>'}
-<g class="jaw"><ellipse cx="100" cy="118" rx="46" ry="30" fill="#efc78f"/>${m=='happy'?'<path d="M70 120Q100 160 130 120Z" fill="#7b1530"/><path d="M80 121H120V129H80Z" fill="#fff"/><path d="M100 121V129" stroke="#c9b9a0" stroke-width="2"/>':m=='sad'?'<path d="M76 134Q100 116 124 134" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/><path d="M108 124h14v14a7 7 0 0 1-14 0Z" fill="#ef6a8a"/>':'<path d="M74 124Q100 142 126 122" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/>'}</g>
+${h('tarboosh')||h('crown')?'':'<path d="M78 36Q74 14 90 24Q94 6 104 22Q118 8 116 26Q130 20 122 38Q100 26 78 36Z" fill="#7a4a20"/>'}
+<g class="jaw"><ellipse cx="100" cy="118" rx="46" ry="30" fill="#efc78f"/>${m=='happy'?'<path d="M70 120Q100 160 130 120Z" fill="#7b1530"/><path d="M80 121H120V129H80Z" fill="#fff"/><path d="M100 121V129" stroke="#c9b9a0" stroke-width="2"/>':m=='sad'?'<path d="M76 134Q100 116 124 134" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/><path d="M108 124h14v14a7 7 0 0 1-14 0Z" fill="#ef6a8a"/>':m=='sleep'?'<ellipse cx="100" cy="130" rx="9" ry="7" fill="#7b1530"/>':'<path d="M74 124Q100 142 126 122" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/>'}</g>
 <ellipse cx="86" cy="103" rx="5" ry="3.5" fill="#6b3b17"/><ellipse cx="114" cy="103" rx="5" ry="3.5" fill="#6b3b17"/>
-<circle cx="78" cy="68" r="14" fill="#fff"/><circle cx="122" cy="68" r="14" fill="#fff"/><circle cx="${m=='sad'?85:80}" cy="71" r="6.5" fill="#2a1608"/><circle cx="${m=='sad'?115:124}" cy="71" r="6.5" fill="#2a1608"/>
-${m=='happy'?'':'<path d="M63 66A15 15 0 0 1 93 66Z" fill="#b87b3d"/><path d="M107 66A15 15 0 0 1 137 66Z" fill="#a96d33"/>'}
-<path d="M64 60L56 54M70 54L65 46M136 60L144 54M130 54L135 46" stroke="#3a2010" stroke-width="3" stroke-linecap="round"/>
-${h(0)?'<g transform="translate(0 '+(m=='happy'?-20:0)+')"><path d="M60 58H96V70Q94 86 78 86T60 70ZM104 58H140V70Q138 86 122 86T104 70Z" fill="#1b1b2b"/><path d="M50 58H150" stroke="#d4145f" stroke-width="6" stroke-linecap="round"/><path d="M68 64L76 64L68 74Z" fill="#fff8"/></g>':''}
-${h(1)?'<path d="M100 172L68 156V190ZM100 172L132 156V190Z" fill="#d4145f"/><circle cx="100" cy="172" r="8" fill="#9c0d45"/>':''}
-${h(4)?'<path d="M64 38L58 2L80 20L100 -2L120 20L142 2L136 38Q100 28 64 38Z" fill="#ffd23f"/><circle cx="100" cy="24" r="5" fill="#d4145f"/>':h(2)?'<path d="M72 38L78 4H122L128 38Q100 28 72 38Z" fill="#c21f2f"/><path d="M100 5Q130 2 134 26" fill="none" stroke="#2a1608" stroke-width="3"/><path d="M130 24H138L140 36H128Z" fill="#2a1608"/>':''}
-${h(3)?'<path d="M46 74Q40 16 100 16T154 74" fill="none" stroke="#1a7f9c" stroke-width="7"/><rect x="36" y="64" width="18" height="30" rx="8" fill="#24b3d8"/><rect x="146" y="64" width="18" height="30" rx="8" fill="#24b3d8"/>':''}</svg>`}
+${m=='sleep'?'<path d="M64 68Q78 80 92 68M108 68Q122 80 136 68" fill="none" stroke="#3a2010" stroke-width="4" stroke-linecap="round"/>':`<circle cx="78" cy="68" r="14" fill="#fff"/><circle cx="122" cy="68" r="14" fill="#fff"/><circle cx="${m=='sad'?85:80}" cy="71" r="6.5" fill="#2a1608"/><circle cx="${m=='sad'?115:124}" cy="71" r="6.5" fill="#2a1608"/>${m=='happy'?'':'<path d="M63 66A15 15 0 0 1 93 66Z" fill="#b87b3d"/><path d="M107 66A15 15 0 0 1 137 66Z" fill="#a96d33"/>'}<path d="M64 60L56 54M70 54L65 46M136 60L144 54M130 54L135 46" stroke="#3a2010" stroke-width="3" stroke-linecap="round"/>`}
+${h('glasses')?`<g transform="translate(0 ${m=='happy'?-20:0})"><path d="M60 58H96V70Q94 86 78 86T60 70ZM104 58H140V70Q138 86 122 86T104 70Z" fill="#1b1b2b"/><path d="M50 58H150" stroke="#d4145f" stroke-width="6" stroke-linecap="round"/><path d="M68 64L76 64L68 74Z" fill="#fff8"/></g>`:''}
+${h('crown')?'<path d="M64 38L58 2L80 20L100 -2L120 20L142 2L136 38Q100 28 64 38Z" fill="#ffd23f"/><circle cx="100" cy="24" r="5" fill="#d4145f"/>':h('tarboosh')?'<path d="M72 38L78 4H122L128 38Q100 28 72 38Z" fill="#c21f2f"/><path d="M100 5Q130 2 134 26" fill="none" stroke="#2a1608" stroke-width="3"/><path d="M130 24H138L140 36H128Z" fill="#2a1608"/>':''}
+${h('headphones')?'<path d="M46 74Q40 16 100 16T154 74" fill="none" stroke="#1a7f9c" stroke-width="7"/><rect x="36" y="64" width="18" height="30" rx="8" fill="#24b3d8"/><rect x="146" y="64" width="18" height="30" rx="8" fill="#24b3d8"/>':''}`;
+const zzz=m=>m=='sleep'?'<g class="zz" fill="#5b6fb5" font-family="Baloo,sans-serif" font-weight="800"><text x="150" y="40" font-size="26">z</text><text x="170" y="22" font-size="20">z</text></g>':'';
+
+// head and neck, for small places
+const camel=(m='idle',wear=[])=>{const h=i=>wear.includes(i);return `<svg class="camel" viewBox="0 0 200 200" role="img" aria-label="الجمل فصيح"><path d="M62 200Q70 150 66 110H134Q130 150 142 200Z" fill="#c98a4b"/><path d="M112 110H134Q130 150 142 200H118Q110 150 112 110Z" fill="#a96d33"/>${camelHead(m,h)}
+${h('scarf')?'<path d="M62 152Q100 172 138 152L140 172Q100 190 60 172Z" fill="#1f8a70"/><path d="M112 172L134 168L138 200H116Z" fill="#17705a"/>':h('bow')?'<path d="M100 172L68 156V190ZM100 172L132 156V190Z" fill="#d4145f"/><circle cx="100" cy="172" r="8" fill="#9c0d45"/>':''}${zzz(m)}</svg>`};
+
+// the whole camel. at = extra attributes, such as width and height
+const camelFull=(m='idle',wear=[],at='class="camel full"')=>{const h=i=>wear.includes(i),
+leg=(x,c,k)=>`<g class="lg ${k}"><path d="M${x} 184H${x+25}L${x+21} 226L${x+23} 262H${x+4}L${x+5} 226Z" fill="${c}"/>${h('sneakers')?`<path d="M${x-3} 256H${x+25}V276H${x-9}Q${x-10} 264 ${x-3} 262Z" fill="#e8344e"/><path d="M${x-9} 271H${x+25}V278H${x-9}Z" fill="#fff"/>`:`<path d="M${x+1} 260H${x+25}L${x+27} 276H${x-3}Z" fill="#6b3b17"/>`}</g>`;
+return `<svg ${at} viewBox="0 0 300 282" role="img" aria-label="الجمل فصيح"><g class="bd"><g class="tail"><path d="M262 140Q290 156 280 196" fill="none" stroke="#a96d33" stroke-width="8" stroke-linecap="round"/><path d="M272 190H288L284 216H274Z" fill="#7a4a20"/></g>
+${leg(136,'#a96d33','b')}${leg(226,'#a96d33','')}
+<path d="M84 160Q92 128 130 122Q146 66 184 66T236 120Q270 128 268 164Q266 208 222 208H122Q82 204 84 160Z" fill="#c98a4b"/><path d="M100 194Q180 176 266 176Q260 208 222 208H122Q108 206 100 194Z" fill="#a96d33"/><path d="M150 108Q160 80 184 79" fill="none" stroke="#e3b277" stroke-width="7" stroke-linecap="round"/>
+${h('saddle')?'<path d="M138 104Q146 68 184 66T232 106L240 178Q186 196 132 178Z" fill="#c21f4f"/><path d="M135 142Q186 160 236 142L238 158Q186 176 134 158Z" fill="#ffd23f"/><path d="M134 178L138 192M152 184L154 198M172 188V202M194 188V202M214 184L212 198M236 178L232 192" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>':''}
+${leg(106,'#c98a4b','')}${leg(200,'#c98a4b','b')}
+<g class="hd"><path d="M86 196Q42 164 56 96H108Q106 136 140 152Z" fill="#c98a4b"/><path d="M92 100H108Q106 136 140 152L118 178Q88 150 92 100Z" fill="#a96d33"/><g transform="translate(2 8) scale(.8)">${camelHead(m,h)}</g>
+${h('scarf')?'<path d="M54 128Q82 146 108 126L114 144Q86 166 56 146Z" fill="#1f8a70"/><path d="M62 146L82 154L74 190L56 182Z" fill="#17705a"/>':h('bow')?'<path d="M82 142L58 130V156ZM82 142L106 130V156Z" fill="#d4145f"/><circle cx="82" cy="142" r="6.500" fill="#9c0d45"/>':''}</g></g>${zzz(m)}${m=='dance'?'':''}</svg>`};
+
+// Lakhbata the hoopoe, who mixes everything up
+const bird=(m='idle')=>`<svg class="bird" viewBox="0 0 140 140" role="img" aria-label="الهدهد لخبطة"><g class="crest"><path d="M72 40Q44 26 40 4Q62 8 74 34Z" fill="#e8813a"/><path d="M76 38Q62 14 70 -2Q86 10 84 36Z" fill="#f2994a"/><path d="M82 38Q86 12 104 6Q106 26 92 42Z" fill="#e8813a"/><path d="M40 4L50 7L46 16ZM70 -2L77 6L68 9ZM104 6L103 17L96 11Z" fill="#2a1a18"/></g>
+<path d="M30 108L6 124L14 130L40 118Z" fill="#2a1a18"/><path d="M12 122L18 128M22 116L28 123" stroke="#fff" stroke-width="4"/>
+<path d="M54 58Q58 34 82 34T110 60Q114 78 100 92Q88 118 58 118T26 100Q30 74 54 58Z" fill="#f2a765"/><path d="M64 116Q92 110 98 84Q84 98 62 96Z" fill="#fbe0c0"/>
+<path d="M30 100Q32 72 60 70Q74 84 62 102Q48 114 30 100Z" fill="#2a1a18"/><path d="M40 80L66 88M34 90L62 99" stroke="#fff" stroke-width="6"/>
+<path d="M106 58Q130 62 138 78Q118 74 104 70Z" fill="#4a3a36"/>${m=='happy'?'<path d="M104 72Q116 78 126 88Q112 86 102 78Z" fill="#4a3a36"/>':''}
+<circle cx="88" cy="58" r="11" fill="#fff"/><circle cx="${m=='sad'?86:92}" cy="${m=='sad'?63:58}" r="5" fill="#2a1a18"/>${m=='sad'?'<path d="M76 54Q88 42 99 53Z" fill="#e8813a"/>':''}<ellipse cx="80" cy="74" rx="6" ry="4" fill="#ef8f7a"/>
+<path d="M56 117V132M50 134H64M74 116V132M68 134H82" stroke="#8a5a3a" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+// Wardrobe, in the order it is won: name, Arabic, English, slot (one item per slot), share of the subject solved
+const ITEMS=[['glasses','نضارة شمس','sunglasses','face',.022],['sneakers','كوتشي','sneakers','feet',.054],['bow','بابيون','bow tie','neck',.11],['tarboosh','طربوش','tarboosh','hat',.19],['saddle','سرج ملوّن','colourful saddle','back',.3],['headphones','سماعات','headphones','ears',.45],['scarf','كوفية','scarf','neck',.69],['crown','تاج الملك','royal crown','hat',1]];
