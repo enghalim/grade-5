@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة القواعد مع فصيح</title>
+<meta name="description" content="A grade 5 English grammar revision game for Arabic-speaking children. A funny camel named Faseeh gives Arabic hints and explanations across 15 lessons, from present simple to question tags, with multiple choice and typing questions, a mixed exam, a mistakes round, sounds and collectable camel accessories. Teal desert look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#35c5b8,#07302f);--ink:light-dark(#06302e,#e6fbf6);--card:light-dark(#fff,#114845);--soft:light-dark(#d9f5f1,#1b5f5b);--pink:#d4145f;--sand:#f7c768;--ok:#1d7f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 'Baloo Bhaijaan 2',Tahoma,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:16px 16px 56px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,8vw,50px);font-weight:800;line-height:1.1}h2{font-size:28px;font-weight:800;line-height:1.25}
+.en{direction:ltr;unicode-bidi:isolate}
+button{font-family:inherit;font-weight:700;font-size:18px;line-height:1.25;min-height:48px;padding:8px 18px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.hot{background:var(--pink);color:#fff}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sand);outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border-radius:22px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{position:relative;background:linear-gradient(#ffb45c,#ffe3a0 62%);overflow:hidden;color:#3d1c0a}
+#hero>svg.sc{position:absolute;inset:0;width:100%;height:100%}
+#hero .in{position:relative;max-width:900px;margin:auto;padding:22px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,38%);gap:8px;align-items:end}
+#hero .tx{padding-bottom:26px;align-self:center}
+#hero .camel{width:100%;display:block}
+#gift{margin-top:12px;font-weight:700}
+#gift i{display:block;height:14px;border-radius:7px;background:#fff8;overflow:hidden;margin-top:4px}#gift b{display:block;height:100%;background:var(--pink)}
+#snd{position:absolute;top:10px;left:10px;z-index:2;background:#3d1c0a;color:#ffe3a0;font-size:15px;min-height:44px}.in #snd{position:static;display:block;margin:10px 16px 0 auto}
+.camel .jaw{animation:chew 1.5s infinite ease-in-out}@keyframes chew{50%{transform:translate(4px,3px)}}
+.jump{animation:jump .7s}@keyframes jump{30%{transform:translateY(-16px) rotate(-7deg)}60%{transform:translateY(0) rotate(5deg)}}
+.shake{animation:shake .5s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<button id="snd" aria-pressed="true">الصوت يعمل</button>
+<header id="hero"><svg class="sc" viewBox="0 0 900 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="560" cy="86" r="46" fill="#fff3c4"/><path d="M80 300L240 110L400 300Z" fill="#e79a45"/><path d="M240 110L400 300H285Z" fill="#c97730"/><path d="M330 300L430 180L530 300Z" fill="#eda650"/><path d="M430 180L530 300H460Z" fill="#cf7f36"/><path d="M0 285Q220 235 450 280T900 262V340H0Z" fill="#f0b254"/><path d="M0 312Q250 280 480 312T900 300V340H0Z" fill="#35a8c5"/></svg>
+<div class="in"><div class="tx"><h1>راجعي القواعد مع فصيح</h1><p id="hi">أنا فصيح، الجمل الوحيد الذي يفهم القواعد الإنجليزية… تقريبًا!</p><div id="gift"></div></div><div id="hc"></div></div></header>
+
+<main>
+<style>
+#home h2{margin:26px 0 12px}
+#modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+#modes button{min-height:76px;text-align:start;font-size:21px}#modes small{display:block;font-size:15px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.grid button{background:var(--card);color:var(--ink);text-align:start;padding:14px;border-radius:18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 0 #0003}
+.grid .en{font-size:18px;font-weight:800;text-align:left;width:100%}.grid span+span{font-size:15px;font-weight:500}
+.grid i{display:block;width:100%;height:10px;border-radius:5px;background:var(--soft);margin-top:auto;overflow:hidden}.grid i b{display:block;height:100%;background:var(--pink)}
+.grid small{font-size:14px;font-weight:700}
+</style>
+<style>#who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}#who button{background:var(--card);color:var(--ink);min-height:44px}#who [aria-pressed=true]{background:var(--ink);color:var(--bg)}#who a{color:var(--ink);font-weight:700;margin-inline-start:auto;padding:10px 0}</style>
+<section id="home"><div id="who"><button data-g="f">أنا بنت</button><button data-g="m">أنا ولد</button><a href="../">كل المواد</a></div><div id="modes"><button class="hot" id="exam">امتحان مختلط<small>20 سؤالًا من كل الدروس، بدون تلميحات</small></button><button id="fix">أصلحي أخطائي<small id="fixn"></small></button></div>
+<h2>الجزء الأول</h2><div class="grid" id="g1"></div><h2>الجزء الثاني</h2><div class="grid" id="g2"></div></section>
+
+<style>
+#rule .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px 16px;padding:12px 0;border-bottom:2px solid var(--soft)}
+#rule .r .en{font-weight:800;font-size:19px;text-align:left}
+#tip{background:var(--sand);color:#3d1c0a;border-radius:18px;padding:12px 16px;margin:14px 0;font-weight:700;display:flex;gap:10px;align-items:center}#tip svg{width:84px;flex:none}
+</style>
+<section id="rule" hidden><div class="card"><h2 class="en" id="rt" style="text-align:left"></h2><p id="ra" style="font-size:20px;font-weight:700"></p><div id="rr"></div><div id="tip"></div><div class="row"><button class="hot" id="go">ابدئي الأسئلة</button><button class="back">الرئيسية</button></div></div></section>
+
+<style>
+#bar{height:14px;border-radius:7px;background:#0003;overflow:hidden;margin:10px 0}#bar b{display:block;height:100%;background:var(--sand);transition:width .4s}
+#say1{display:flex;gap:10px;align-items:center;margin-bottom:12px;min-height:104px}#qc{width:100px;flex:none}#qc svg{display:block;width:100%}
+#bub{background:var(--sand);color:#3d1c0a;border-radius:18px;padding:10px 16px;font-weight:700;flex:1}
+#q{font-size:clamp(21px,5.4vw,29px);font-weight:700;line-height:1.55;text-align:left;margin:4px 0 14px}
+#q u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:4px dashed var(--pink);text-align:center;font-weight:800;padding:0 6px}#q u.ok{background:var(--ok);color:#fff;border:0;border-radius:9px}
+#q em{font-style:normal;color:light-dark(#b30f50,#ff9cc2);font-weight:800}
+#opts{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:10px}#opts button{background:var(--soft);color:var(--ink);font-size:20px;min-height:58px;padding:8px}
+#opts .no{text-decoration:line-through}#opts .ok{background:var(--ok);color:#fff;opacity:1}
+#fm{direction:ltr;display:flex;gap:10px}#ans{flex:1;font:700 20px 'Baloo Bhaijaan 2',Tahoma,sans-serif;min-height:54px;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;background:var(--card);color:var(--ink);width:100%}
+#why{margin-top:12px;font-weight:700}
+</style>
+<section id="quiz" hidden><div class="row" style="justify-content:space-between"><strong id="qh"></strong><button class="back" style="min-height:44px;font-size:16px">خروج</button></div><div id="bar"><b></b></div>
+<div id="say1"><div id="qc"></div><p id="bub" aria-live="polite"></p></div>
+<div class="card"><p id="ask"></p><p id="q" class="en"></p><div id="opts"></div>
+<form id="fm" autocomplete="off"><input id="ans" aria-label="اكتبي الإجابة" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="hot" id="chk">تحقّقي</button></form>
+<p id="why"></p><div class="row" style="margin-top:14px"><button class="hot" id="nx" hidden>التالي</button><button id="hint">تلميح</button><button id="read" hidden>اسمعي الجملة</button></div></div></section>
+
+<style>#res{text-align:center}#rc svg{width:190px}#sc{font-size:64px;font-weight:800;line-height:1.1;direction:ltr}#miss{text-align:start;margin-top:16px}#miss div{padding:12px 0;border-top:2px solid var(--soft)}#miss .en{text-align:left;font-weight:700;font-size:19px}#res .row{justify-content:center;margin-top:16px}</style>
+<section id="res" hidden><div class="card"><div id="rc"></div><p id="sc"></p><h2 id="rm"></h2><div class="row"><button class="hot" id="more">جولة أخرى</button><button class="back">الرئيسية</button></div><div id="miss"></div></div></section>
+</main>
+
+<script src="data.js"></script>
+<script>{
+const MW={راجعي:'راجع',فكّري:'فكّر',احذري:'احذر',وتذكّري:'وتذكّر',انظري:'انظر',اقرئي:'اقرأ',ابحثي:'ابحث',انطقي:'انطق',اسألي:'اسأل',نفسك:'نفسك',انتبهي:'انتبه',فاركبي:'فاركب',وارجعي:'وارجع',ارجعي:'ارجع',ترين:'ترى',تري:'ترى',تستطيعين:'تستطيع',تنقلين:'تنقل',تنسي:'تنسَ',غنية:'غنيًا',نائمة:'نائم',خذي:'خذ',أصلحي:'أصلح',ابدئي:'ابدأ',اختاري:'اختر',اكتبي:'اكتب',تحقّقي:'تحقّق',اسمعي:'اسمع',ركّزي:'ركّز',تخبري:'تخبر',حاولي:'حاول',بطلة:'بطل',اسقيها:'اسقها',وستصبحين:'وستصبح',خبيرة:'خبيرًا',أرني:'أرني'};
+let sex='f';try{sex=localStorage.getItem('g5-sex')||'f'}catch(e){}
+const word=/[\p{L}\p{M}]+/gu,boy=n=>{if(n.nodeType==3){const t=n.data.replace(word,w=>MW[w]||w);if(t!=n.data)n.data=t}else n.childNodes.forEach(boy)};
+if(sex=='m'){boy(document.body);const mo=new MutationObserver(l=>l.forEach(m=>m.type=='characterData'?boy(m.target):m.addedNodes.forEach(boy)));mo.observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});const mh=new MutationObserver(()=>boy(document.getElementById('gift')));mh.observe(document.getElementById('gift'),{childList:true})}
+document.querySelectorAll('[data-g]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.g==sex);b.onclick=()=>{try{localStorage.setItem('g5-sex',b.dataset.g)}catch(e){}location.reload()}});
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const Q={};T.forEach(t=>{t.q=[];for(const k of['m','w'])t[k].split('\n').filter(Boolean).forEach((l,i)=>{const[s,a,b,r]=l.split('|'),id=t.id+k+i;
+ Q[id]=k=='m'?{id,t,s,k,a:[a],o:[a,...b.split(';')],r}:{id,t,s,k,br:a,a:b.split(';'),r};t.q.push(id)})});
+const all=Object.keys(Q);
+let P={},S=null,snd=true,cur,tries,done,given,wrongs;
+try{P=JSON.parse(localStorage.getItem('g5-english'))||{};snd=localStorage.getItem('g5-snd')!='0'}catch(e){}
+const save=()=>{try{localStorage.setItem('g5-english',JSON.stringify(P))}catch(e){}};
+const won=()=>all.filter(i=>P[i]===1).length,bad=()=>all.filter(i=>P[i]===0);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},one=a=>a[Math.random()*a.length|0];
+const G=[[10,'نظارة شمسية'],[35,'ربطة عنق'],[70,'طربوش'],[110,'سماعات'],[all.length,'تاج الملوك']];
+
+function camel(m='idle'){const n=won(),h=i=>n>=G[i][0];
+return `<svg class="camel" viewBox="0 0 200 200" role="img" aria-label="الجمل فصيح">
+<path d="M62 200Q70 150 66 110H134Q130 150 142 200Z" fill="#c98a4b"/><path d="M112 110H134Q130 150 142 200H118Q110 150 112 110Z" fill="#a96d33"/>
+<ellipse cx="42" cy="56" rx="19" ry="10" transform="rotate(24 42 56)" fill="#c98a4b"/><ellipse cx="158" cy="56" rx="19" ry="10" transform="rotate(-24 158 56)" fill="#a96d33"/><ellipse cx="43" cy="57" rx="11" ry="5" transform="rotate(24 43 57)" fill="#f0b9a0"/>
+<path d="M54 74Q54 30 100 30T146 74Q146 112 100 114T54 74Z" fill="#dba15f"/><path d="M118 33Q146 42 146 74Q146 112 100 114Q132 100 118 33Z" fill="#c98a4b"/>
+${h(2)||h(4)?'':'<path d="M78 36Q74 14 90 24Q94 6 104 22Q118 8 116 26Q130 20 122 38Q100 26 78 36Z" fill="#7a4a20"/>'}
+<g class="jaw"><ellipse cx="100" cy="118" rx="46" ry="30" fill="#efc78f"/>${m=='happy'?'<path d="M70 120Q100 160 130 120Z" fill="#7b1530"/><path d="M80 121H120V129H80Z" fill="#fff"/><path d="M100 121V129" stroke="#c9b9a0" stroke-width="2"/>':m=='sad'?'<path d="M76 134Q100 116 124 134" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/><path d="M108 124h14v14a7 7 0 0 1-14 0Z" fill="#ef6a8a"/>':'<path d="M74 124Q100 142 126 122" fill="none" stroke="#6b3b17" stroke-width="4" stroke-linecap="round"/>'}</g>
+<ellipse cx="86" cy="103" rx="5" ry="3.5" fill="#6b3b17"/><ellipse cx="114" cy="103" rx="5" ry="3.5" fill="#6b3b17"/>
+<circle cx="78" cy="68" r="14" fill="#fff"/><circle cx="122" cy="68" r="14" fill="#fff"/><circle cx="${m=='sad'?85:80}" cy="71" r="6.5" fill="#2a1608"/><circle cx="${m=='sad'?115:124}" cy="71" r="6.5" fill="#2a1608"/>
+${m=='happy'?'':'<path d="M63 66A15 15 0 0 1 93 66Z" fill="#b87b3d"/><path d="M107 66A15 15 0 0 1 137 66Z" fill="#a96d33"/>'}
+<path d="M64 60L56 54M70 54L65 46M136 60L144 54M130 54L135 46" stroke="#3a2010" stroke-width="3" stroke-linecap="round"/>
+${h(0)?'<g transform="translate(0 '+(m=='happy'?-20:0)+')"><path d="M60 58H96V70Q94 86 78 86T60 70ZM104 58H140V70Q138 86 122 86T104 70Z" fill="#1b1b2b"/><path d="M50 58H150" stroke="#d4145f" stroke-width="6" stroke-linecap="round"/><path d="M68 64L76 64L68 74Z" fill="#fff8"/></g>':''}
+${h(1)?'<path d="M100 172L68 156V190ZM100 172L132 156V190Z" fill="#d4145f"/><circle cx="100" cy="172" r="8" fill="#9c0d45"/>':''}
+${h(4)?'<path d="M64 38L58 2L80 20L100 -2L120 20L142 2L136 38Q100 28 64 38Z" fill="#ffd23f"/><circle cx="100" cy="24" r="5" fill="#d4145f"/>':h(2)?'<path d="M72 38L78 4H122L128 38Q100 28 72 38Z" fill="#c21f2f"/><path d="M100 5Q130 2 134 26" fill="none" stroke="#2a1608" stroke-width="3"/><path d="M130 24H138L140 36H128Z" fill="#2a1608"/>':''}
+${h(3)?'<path d="M46 74Q40 16 100 16T154 74" fill="none" stroke="#1a7f9c" stroke-width="7"/><rect x="36" y="64" width="18" height="30" rx="8" fill="#24b3d8"/><rect x="146" y="64" width="18" height="30" rx="8" fill="#24b3d8"/>':''}</svg>`}
+
+// sound: small synthesised effects, plus the device's English voice where it has one
+let ac;function tone(list){if(!snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();let t=ac.currentTime+.02;for(const[f,g,d,w]of list){const o=ac.createOscillator(),v=ac.createGain();o.type=w||'triangle';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(g,t+d);v.gain.setValueAtTime(.18,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
+const fx={ok:()=>tone([[523,523,.13],[659,659,.13],[784,1046,.28]]),no:()=>tone([[150,95,.22,'sawtooth'],[115,70,.38,'sawtooth']]),win:()=>tone([[523,523,.15],[523,523,.1],[659,659,.15],[784,784,.15],[1046,1046,.5]]),pop:()=>tone([[420,760,.09]]),tick:()=>tone([[500,500,.06]])};
+const voice='speechSynthesis'in window;
+function speak(s){if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const full=(q,a)=>{a=a||q.a[0];if(q.s[0]=='_')a=a[0].toUpperCase()+a.slice(1);return q.s.replace('_',()=>a)};
+
+const okL=['يا سلام! حتى سنامي يصفّق لك!','إجابة ألذّ من الكشري!','كنت سأقول نفس الإجابة… غالبًا!','توقفت عن المضغ من شدة الإعجاب!','صحيح! سأخبر كل جمال الصحراء!','بطلة! خذي رشفة ماء من سنامي… أمزح!','ممتاز! أنت أسرع من جمل متأخر عن المدرسة!'],
+noL=['هممم… مضغت هذه الإجابة ولم يعجبني طعمها.','أوبس! أنا أيضًا أخطأت فيها مرتين… أو عشرين.','لا بأس! الجمل يقع ثم يقوم.','قريبة! هذه الإجابة عطشانة، اسقيها بالتلميح.'],
+stL=['هيا، أرني ذكاءك!','ركّزي… وأنا سأركّز في الأكل.','أعرف الإجابة، لكنني لن أقول!','سؤال لطيف مثل رموشي الطويلة.','خذي وقتك، الجمال لا تستعجل.'];
+
+function view(v){for(const i of['home','rule','quiz','res'])$(i).hidden=i!=v;$('hero').hidden=v!='home';document.body.className=v=='home'?'':'in';scrollTo(0,0);if(v=='home'){S=null;home()}}
+function home(){const n=won(),g=G.find(x=>n<x[0]);$('hc').innerHTML=camel(n?'happy':'idle');
+ $('gift').innerHTML=g?`هدية فصيح القادمة: ${g[1]} <span class="en">(${n} / ${g[0]})</span><i><b style="width:${n/g[0]*100}%"></b></i>`:'أكملت كل الأسئلة! فصيح الآن ملك القواعد بفضلك.';
+ const b=bad().length;$('fix').disabled=!b;$('fixn').textContent=b?'أسئلة تنتظر المحاولة: '+b:'لا توجد أخطاء الآن';
+ for(const k of[1,2])$('g'+k).innerHTML=T.filter(t=>t.b==k).map(t=>{const w=t.q.filter(i=>P[i]===1).length;return `<button data-t="${t.id}"><span class="en">${t.t}</span><span>${t.ar}</span><i><b style="width:${w/t.q.length*100}%"></b></i><small class="en">${w} / ${t.q.length}</small></button>`}).join('')}
+function rule(id){const t=T.find(x=>x.id==id);S={mode:'t',tid:id};$('rt').textContent=t.t;$('ra').textContent=t.ar;$('rr').innerHTML=t.rows.map(r=>`<div class="r"><span class="en">${r[0]}</span><span${/[ء-ي]/.test(r[1])?"":' class="en"'}>${r[1]}</span></div>`).join('');$('tip').innerHTML=camel()+`<span>${t.tip}</span>`;view('rule')}
+function begin(mode,tid){let ids;
+ if(mode=='t'){const q=T.find(t=>t.id==tid).q,left=q.filter(i=>P[i]!==1);ids=(left.length?left:mix(q)).slice(0,10)}
+ else if(mode=='f')ids=mix(bad()).slice(0,10);
+ else{const a=mix(T).map(t=>mix(t.q));ids=[];for(let r=0;ids.length<20;r++)for(const x of a)if(ids.length<20&&x[r])ids.push(x[r]);ids=mix(ids)}
+ if(!ids.length)return view('home');S={mode,tid,ids,i:0,log:[]};view('quiz');show()}
+function mood(m,txt,c){$('qc').innerHTML=camel(m);$('qc').className='';void $('qc').offsetWidth;$('qc').className=c||'';$('bub').textContent=txt}
+function show(){cur=Q[S.ids[S.i]];tries=0;done=false;given='';wrongs=[];const q=cur,ex=S.mode=='x';
+ $('qh').textContent=(ex?'امتحان':q.t.ar)+': '+(S.i+1)+' من '+S.ids.length;document.querySelector('#bar b').style.width=S.i/S.ids.length*100+'%';
+ mood('idle',ex?'امتحان! أنا سأصمت… سأحاول على الأقل.':one(stL));
+ $('ask').textContent=q.k=='m'?'اختاري الإجابة الصحيحة':'اكتبي الشكل الصحيح للكلمة بين القوسين';
+ $('q').innerHTML=esc(q.s).replace('_',`<u>&nbsp;</u>${q.br?` <em>(${esc(q.br)})</em>`:''}`);
+ $('opts').hidden=q.k!='m';$('fm').hidden=q.k!='w';$('ans').value='';$('ans').disabled=$('chk').disabled=false;
+ $('opts').innerHTML=q.k=='m'?mix(q.o).map(o=>`<button>${esc(o)}</button>`).join(''):'';
+ $('why').textContent='';$('nx').hidden=true;$('hint').hidden=ex;$('hint').disabled=false;$('read').hidden=!voice}
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/n't\b/g,' not').replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim();
+function answer(v,btn){if(done||!v.trim())return;const q=cur,good=q.a.some(a=>norm(a)==norm(v)),ex=S.mode=='x';
+ if(!tries){P[q.id]=good?1:0;save();S.log.push([q.id,good?1:0,v])}tries++;
+ if(ex){done=true;fx.tick();if(btn)btn.style.outline='4px solid var(--pink)';lock();return setTimeout(next,350)}
+ if(good||(q.k=='w'&&tries>2)){done=true;lock();const a=good?q.a.find(a=>norm(a)==norm(v)):q.a[0],u=document.querySelector('#q u');u.textContent=q.s[0]=='_'?a[0].toUpperCase()+a.slice(1):a;u.className='ok';if(btn)btn.className='ok';
+  $('why').textContent=(good?'لماذا؟ ':'الإجابة: '+a+'. ')+q.t.R[q.r][1];$('hint').hidden=true;$('nx').hidden=false;$('nx').textContent=S.i+1<S.ids.length?'التالي':'النتيجة';
+  if(good){fx.ok();mood('happy',one(okL),'jump');if(snd)setTimeout(()=>{if(done&&cur==q)speak(full(q,a))},800)}else{fx.no();mood('sad','هذه صعبة، سنعود إليها لاحقًا معًا!','shake')}
+  $('nx').focus({preventScroll:true});return}
+ fx.no();if(btn){btn.disabled=true;btn.className='no'}else $('ans').select();mood('sad',one(noL),'shake');tip()}
+function lock(){$('opts').querySelectorAll('button').forEach(b=>b.disabled=true);$('ans').disabled=$('chk').disabled=true}
+function tip(){const q=cur;let h='تلميح: '+q.t.R[q.r][0];if(q.k=='w'&&tries>1)h+=' الإجابة تبدأ بحرف '+q.a[0][0]+' وعدد حروفها '+q.a[0].replace(/[^a-z]/gi,'').length+'.';$('why').textContent=h}
+function next(){if(++S.i<S.ids.length)return show();
+ const g=S.log.filter(l=>l[1]).length,n=S.ids.length,p=g/n;view('res');fx.win();$('rc').innerHTML=camel(p<.5?'idle':'happy');$('sc').textContent=g+' / '+n;
+ $('rm').textContent=p==1?'كاملة! فصيح يرقص الآن، ومن الأفضل ألا تري ذلك.':p>=.8?'رائعة! فصيح فخور جدًا بك.':p>=.5?'عمل جيد! جولة أخرى وستصبحين خبيرة.':'بداية شجاعة! اقرئي القاعدة ثم حاولي مرة أخرى.';
+ $('more').hidden=S.mode=='f'&&!bad().length;
+ const m=S.log.filter(l=>!l[1]);$('miss').innerHTML=m.length?'<h2>لنتعلم من هذه</h2>'+m.map(l=>{const q=Q[l[0]];return `<div><p class="en">${esc(full(q))}</p><p>إجابتك: <bdi>${esc(l[2])}</bdi></p><p>${q.t.R[q.r][1]}</p></div>`}).join(''):''}
+
+$('home').onclick=e=>{const b=e.target.closest('[data-t]');if(b){fx.pop();rule(b.dataset.t)}};
+$('exam').onclick=()=>{fx.pop();begin('x')};$('fix').onclick=()=>{fx.pop();begin('f')};$('go').onclick=()=>{fx.pop();begin('t',S.tid)};
+$('more').onclick=()=>begin(S.mode,S.tid);$('nx').onclick=next;$('hint').onclick=()=>{if(!tries)mood('idle','همستُ لك بالتلميح… لا تخبري أحدًا!');tip();fx.pop()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(b.textContent,b)};$('fm').onsubmit=e=>{e.preventDefault();answer($('ans').value)};
+$('read').onclick=()=>speak(done?full(cur):cur.s.replace('_','... blank ...'));
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>view('home'));
+const sl=()=>{$('snd').textContent=snd?'الصوت يعمل':'الصوت مغلق';$('snd').setAttribute('aria-pressed',snd)};
+$('snd').onclick=()=>{snd=!snd;try{localStorage.setItem('g5-snd',snd?'1':'0')}catch(e){}if(!snd&&voice)speechSynthesis.cancel();sl();fx.pop()};sl();
+function start(d){if(d&&d.P)P={...P,...d.P};const s=d&&d.S;if(s&&s.ids&&s.i<s.ids.length&&s.ids.every(i=>Q[i])){if(s.log.length>s.i)s.log.length=s.i;S=s;view('quiz');show();$('ans').value=d.v||''}else view('home')}
+start();
+}</script></body></html>
