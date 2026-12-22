@@ -1,14 +1,14 @@
 // Lessons. m = choose (sentence|answer|other options;...|rule), w = write (sentence|word in brackets|accepted answers;...|rule)
 // R = rule code: [hint, why]. _ marks the gap.
 const SUBJECT={id:"english",
-title:"اللغة الإنجليزية",
-topic:"القواعد",
+title:"English",
+topic:"Grammar",
 lang:"en",
 dir:"ltr",
 voice:"en-US",
 intro:"أنا فصيح، الجمل الوحيد اللي بيفهم جرامر إنجليزي… يعني، تقريبًا!",
-ask:{"m":"اختاري الإجابة الصح","w":"اكتبي الكلمة اللي بين القوسين بالشكل الصح"},
-parts:["الجزء الأول","الجزء التاني"],
+ask:{"m":"Choose the correct answer","w":"Write the correct form of the word in brackets"},
+parts:["Part 1","Part 2"],
 lessons:[
 {id:'ps',badge:"-s",b:1,t:"Present simple",ar:"المضارع البسيط",
 rows:[["I / We / You / They + play","الفعل زي ما هو في المصدر"],["He / She / It + plays","بنزوّد s للفعل"],["goes, watches, brushes, passes","بنزوّد es بعد ss, sh, ch, o, x, z"],["study → studies","حرف ساكن وبعده y: نشيل y ونكتب ies"],["play → plays","حرف متحرك وبعده y: نزوّد s بس"]],
@@ -377,7 +377,7 @@ She _ come, but I am not sure.|might|can't;won't;must|mi
 Students _ listen to the teacher.|must|can't;won't;might|mu`,
 w:``},
 
-{id:'pb',badge:"did",b:2,t:"Past simple 2",ar:"الماضي البسيط (تدريب أكتر)",
+{id:'pb',badge:"did",b:2,t:"Past simple 2",ar:"الماضي البسيط 2",
 rows:[["We painted the wall last month.","الفعل في التصريف التاني"],["They didn’t sleep.","النفي: didn’t + المصدر"],["Did you see the rainbow?","السؤال: Did + الفاعل + المصدر"],["yesterday, last week, ago, in 2010","كلمات بتقول إن ده ماضي"]],
 tip:"لو شفتي yesterday أو last أو ago، اركبي آلة الزمن وارجعي للماضي!",
 R:{"ed":["دوّري على كلمة الوقت: ده ماضي، والفعل منتظم.","ماضي بفعل منتظم: آخره ed."],"ir":["الدرس ده عن الماضي، والفعل شاذ. إيه التصريف التاني بتاعه؟","فعل شاذ في التصريف التاني."],"did":["سؤال في الماضي بفعل عادي. إيه المساعد؟","سؤال في الماضي: did."],"dn":["نفي في الماضي، والفعل اللي بعده في المصدر.","نفي في الماضي: didn’t."],"ws":["فعل be في الماضي مع مفرد.","مع المفرد: was."],"wr":["فعل be في الماضي مع جمع.","مع الجمع: were."]},

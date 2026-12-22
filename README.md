@@ -16,7 +16,7 @@ Free review games for Grade 5, with hints and explanations in Arabic. Plain HTML
 
 1. Copy `template/` to a new folder, such as `math/`.
 2. In its `data.js`, set `id` to the folder name and write the lessons. `lang`, `dir` and `voice` set the language of the questions.
-3. In its `index.html`, change the title and description, and delete the `noindex` line.
+3. In its `index.html`, `<html lang="ar-EG" dir="rtl">` gives the Arabic right-to-left page; use `<html lang="en" dir="ltr">` for a subject taught in English, such as `english/`. Also change the title and description, and delete the `noindex` line.
 4. Add a line to `subjects.js`.
 5. Run `node tools/release.mjs`, then commit and push.
 
