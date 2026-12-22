@@ -10,7 +10,7 @@ intro:"أنا فصيح، الجمل الوحيد اللي بيفهم جرامر 
 ask:{"m":"Choose the correct answer","w":"Write the correct form of the word in brackets"},
 parts:["Connect","Connect Plus"],
 lessons:[
-{id:'ps',badge:"-s",b:1,t:"Present simple",ar:"المضارع البسيط",
+{id:'ps',late:[5,5],badge:"-s",b:1,t:"Present simple",ar:"المضارع البسيط",
 rows:[["I / We / You / They + play","الفعل زي ما هو في المصدر"],["He / She / It + plays","بنزوّد s للفعل"],["goes, watches, brushes, passes","بنزوّد es بعد ss, sh, ch, o, x, z"],["study → studies","حرف ساكن وبعده y: نشيل y ونكتب ies"],["play → plays","حرف متحرك وبعده y: نزوّد s بس"]],
 tip:"حرف s بيحب الوحدة: لو الفاعل واحد بس، يجري s يقعد جنب الفعل!",
 R:{"s":["الفاعل ده واحد ولا كتير؟ وبنزوّد إيه للفعل معاه؟","الفاعل مفرد (he / she / it)، فبنزوّد s للفعل."],"p":["الفاعل واحد ولا مجموعة؟ المجموعة مش محتاجة أي زيادة.","الفاعل جمع، فالفعل بيفضل في المصدر من غير s."],"we":["حد + I يبقوا أنهي ضمير؟ فكّري في كلمة «إحنا».","حد + I يعني we، فالفعل بيفضل في المصدر."],"es":["الفاعل مفرد، بس بصّي على آخر الفعل: o ولا sh ولا ch؟","الفاعل مفرد والفعل آخره o أو sh، فبنزوّد es."],"y":["الفاعل مفرد، والفعل آخره y وقبلها حرف ساكن. الـ y بيحصل لها إيه؟","بنقلب y لـ i وبعدين نزوّد es."]},
@@ -44,7 +44,7 @@ We _ sports after school.|play|play|p
 Ali _ healthy food every day.|eat|eats|s
 Sarah _ a hat every day.|wear|wears|s`},
 
-{id:'af',badge:"100%",b:1,t:"Adverbs of frequency",ar:"ظروف التكرار",
+{id:'af',late:[5,5],badge:"100%",b:1,t:"Adverbs of frequency",ar:"ظروف التكرار",
 rows:[["always 100%","دايمًا"],["usually 90%, often 70%","عادةً، وغالبًا"],["sometimes 50%, rarely 20%","أحيانًا، ونادرًا"],["never 0%","أبدًا، ولا مرة"],["Bees usually make honey.","الظرف قبل الفعل الأساسي"],["My room is always tidy.","الظرف بعد am / is / are / was"]],
 tip:"الظرف مؤدب: بيمشي قبل الفعل العادي، بس يقول لـ am / is / are «اتفضلوا إنتوا الأول»!",
 R:{"b":["الفعل عادي ولا am / is / are؟ الظرف بيسبق الفعل العادي.","الظرف بييجي قبل الفعل الأساسي."],"be":["الجملة فيها فعل be. مين ييجي الأول: be ولا الظرف؟","الظرف بييجي بعد فعل be."],"al":["ده بيحصل كام مرة؟ دوّري في الجملة على دليل إنه 100%.","بيحصل كل مرة: always يعني 100%."],"nv":["اقري الجملة كلها كويس: ده بيحصل ولو مرة واحدة؟","مش بيحصل خالص: never يعني 0%."],"so":["مرة كده ومرة كده… أنهي ظرف نسبته 50%؟","ساعات آه وساعات لأ: sometimes."],"ra":["هو عادةً بيلعب بالليل، يبقى بيلعب الصبح كتير ولا قليل؟ وافتكري: الظرف قبل الفعل.","rarely يعني نادرًا، وبييجي قبل الفعل."],"ok":["سؤال مكّار! يمكن الترتيب اللي بين القوسين صح أصلًا.","الترتيب كان صح من الأول، فبنكتبه زي ما هو!"]},
@@ -108,7 +108,7 @@ Spices _ a strong flavor to Egyptian food.|give often|often give|b
 Children _ crowns from tree leaves.|make sometimes|sometimes make|b
 Small fish _ scary to humans.|are never|are never|ok`},
 
-{id:'cu',badge:"a/an",b:1,t:"a / an / some / any",ar:"المعدود وغير المعدود",
+{id:'cu',late:[5,5],badge:"a/an",b:1,t:"a / an / some / any",ar:"المعدود وغير المعدود",
 rows:[["a banana","مفرد وأوله صوت ساكن"],["an orange","مفرد وأوله صوت متحرك a, e, i, o, u"],["some eggs, some rice","جمع أو حاجة ماتتعدّش، في الجملة المثبتة"],["I don’t have any milk.","any مع النفي"],["Do you have any stamps?","any مع السؤال"],["Would you like some cake?","some لما نعزم على حد بحاجة"]],
 tip:"any بتظهر أول ما تشوف علامة ؟ أو كلمة not. وفي الجمل المثبتة الرايقة بتيجي some!",
 R:{"n":["شايفة n’t أو not؟ بنستخدم إيه مع النفي؟","الجملة منفية، فبنستخدم any."],"q":["بصّي على آخر الجملة: ده سؤال؟","الجملة سؤال، فبنستخدم any."],"o":["ده مش سؤال عادي، ده إحنا بنعزم بذوق: «تحب شوية…؟»","مع العزومة Would you like بنستخدم some."],"s":["الجملة مثبتة، والاسم جمع أو مابيتعدّش. أنهي كلمة معناها «شوية»؟","جملة مثبتة مع جمع أو حاجة ماتتعدّش: some."],"a":["حاجة واحدة بس. انطقي الكلمة اللي بعد الفراغ: أول صوت فيها ساكن؟","مفرد وأوله صوت ساكن: a."],"an":["حاجة واحدة بس. انطقي الكلمة اللي بعد الفراغ: أول صوت فيها متحرك؟","مفرد وأوله صوت متحرك: an."],"pl":["بعد some مع الحاجات اللي بتتعد: نقول الاسم مفرد ولا جمع؟","بعد some الحاجة اللي بتتعد بتيجي جمع."],"ar":["الاسم اللي بعد any جمع. ينفع نقول isn’t مع الجمع؟","الاسم جمع، فبنقول aren’t."],"v1":["إيه العادة اللي مش صحية: طبخ الأكل السريع ولا أكله كل يوم؟","Eating يعني أكل، وهي دي العادة اللي مش صحية."],"v2":["ماما بتعمل إيه الصبح بدري وإنتي نايمة؟","wake up يعني يصحّي حد من النوم."]},
@@ -169,7 +169,7 @@ We need _ games for the party.|any|some|s
 Are there _ pens?|some|any|q
 There are _ eggs in the kitchen.|any|some|s`},
 
-{id:'pa',badge:"-ed",b:1,t:"Past simple 1",ar:"الماضي البسيط",
+{id:'pa',late:[5,5],badge:"-ed",b:1,t:"Past simple 1",ar:"الماضي البسيط",
 rows:[["visit → visited, use → used","بنزوّد ed أو d"],["study → studied, stop → stopped","ساكن + y بتبقى ied، وفي أفعال بنكرر آخر حرف فيها"],["go → went, see → saw, have → had","أفعال شاذة بنحفظها"],["I / He / She / It was","We / You / They were"],["didn’t + go","النفي: بعد didn’t المصدر"],["Did you go?","السؤال: بعد Did المصدر"]],
 tip:"did حرامي ظريف: أول ما يدخل الجملة يسرق الماضي من الفعل ويرجّعه للمصدر!",
 R:{"ed":["ده حصل إمتى؟ الفعل منتظم، فبنزوّد إيه في آخره؟","حصل في الماضي والفعل منتظم: بنزوّد ed أو d أو ied."],"ir":["حصل في الماضي، والفعل شاذ ومابيحبش ed. إيه التصريف التاني بتاعه؟","ده فعل شاذ، بنحفظ التصريف التاني بتاعه."],"inf":["شايفة did أو didn’t قبل الفراغ؟ يبقى الفعل يرجع لإيه؟","بعد did و didn’t الفعل بييجي في المصدر."],"ws":["محتاجين فعل be في الماضي مع مفرد (أو I).","مع I والمفرد بنقول was أو wasn’t."],"wr":["محتاجين فعل be في الماضي مع جمع أو you.","مع you والجمع بنقول were أو weren’t."],"did":["كلمة زي yesterday أو last معناها ماضي، والفعل الأساسي في المصدر. إيه المساعد؟","سؤال في الماضي بفعل عادي: بنستخدم did."],"dn":["نفي في الماضي مع فعل عادي. إيه المساعد؟","النفي في الماضي: didn’t وبعدها المصدر."]},
@@ -218,7 +218,7 @@ Three months ago, we _ to a new house.|move|moved|ed
 _ your teacher explain the new lesson yesterday?|Is|did|did
 My sister _ for the exams last week.|studying|studied|ed`},
 
-{id:'pr',badge:"at",b:1,t:"at / in / on",ar:"حروف الجر للوقت",
+{id:'pr',late:[5,5],badge:"at",b:1,t:"at / in / on",ar:"حروف الجر للوقت",
 rows:[["at 6 a.m., at lunchtime, at night","الساعة، ومواعيد الأكل، والليل"],["in the morning, in July, in summer, in 2020","أجزاء اليوم، والشهور، والفصول، والسنين"],["on Friday, on January 8th","الأيام والتواريخ"]],
 tip:"at نقطة صغيرة (الساعة)، و on ورقة في النتيجة (اليوم)، و in صندوق كبير (شهر أو سنة)!",
 R:{"t":["ده وقت محدد زي الساعة أو ميعاد أكل أو الليل؟","at مع الساعة ومواعيد الأكل و night."],"i":["ده صندوق وقت كبير: شهر، أو فصل، أو سنة، أو جزء من اليوم؟","in مع الشهور والفصول والسنين وأجزاء اليوم."],"o":["ده يوم من أيام الأسبوع، أو تاريخ فيه رقم اليوم؟","on مع الأيام والتواريخ."]},
@@ -257,7 +257,7 @@ The restaurant is very busy _ lunchtime.|on|at|t
 My uncle moved to Alexandria _ 2022.|on|in|i
 Mona likes walking on the beach _ the morning.|at|in|i`},
 
-{id:'co',badge:"-er",b:1,t:"Comparatives",ar:"صفات المقارنة",
+{id:'co',late:[3,7],badge:"-er",b:1,t:"Comparatives",ar:"صفات المقارنة",
 rows:[["cheap → cheaper than","صفة قصيرة: بنزوّد er"],["rare → rarer than","آخرها e: بنزوّد r بس"],["happy → happier than","ساكن + y: بتبقى ier"],["big → bigger than","بنكرر آخر حرف"],["more / less expensive than","صفة طويلة: more أو less قبلها"],["good → better, bad → worse, many → more","صفات شاذة بنحفظها"]],
 tip:"الصفة القصيرة بتلبس كوتشي er في آخرها، والطويلة تعبانة فبتركب عربية more!",
 R:{"er":["الصفة قصيرة. بنزوّد إيه في آخرها وإحنا بنقارن؟","صفة قصيرة: بنزوّد er."],"db":["صفة قصيرة آخرها حرف متحرك وبعده ساكن. خلّي بالك من الهجاء!","بنكرر آخر حرف وبعدين نزوّد er."],"y":["الصفة آخرها y وقبلها حرف ساكن. الـ y هتبقى إيه؟","بنقلب y لـ i وبعدين نزوّد er."],"mo":["الصفة طويلة. إيه الكلمة اللي بنحطها قبلها ومعناها «أكتر»؟","صفة طويلة: more قبل الصفة."],"le":["فكّري في المعنى: ده أكتر ولا أقل؟ والكلمة دي تقف فين من الصفة؟","المعنى «أقل»: less قبل الصفة."],"g":["good صفة شاذة، مافيش حاجة اسمها gooder!","good بتبقى better."],"bd":["bad صفة شاذة، مافيش حاجة اسمها badder!","bad بتبقى worse."],"th":["إيه الكلمة اللي معناها «من» وإحنا بنقارن؟ خلّي بالك من حرف a.","في المقارنة بنقول than، لكن then معناها «بعدين»."],"mn":["many لما نقارن بيها بتبقى كلمة واحدة شاذة معناها «أكتر».","many بتبقى more."],"mm":["إحنا بنقارن حاجتين بس. most للمقارنة بين كتير، طب والاتنين؟","بين حاجتين بنستخدم more مع than."]},
@@ -302,7 +302,7 @@ Bananas are _ than apples.|delicious|more delicious;less delicious|mo
 The car is faster _ the bike.|then|than|th
 The ring is _ than the bag.|expensive|more expensive;less expensive|mo`},
 
-{id:'rp',badge:"who",b:2,t:"who / which / where",ar:"ضمائر الوصل",
+{id:'rp',late:[10,0],badge:"who",b:2,t:"who / which / where",ar:"ضمائر الوصل",
 rows:[["a neighbour who has three dogs","who للناس"],["a cake which has cherries","which للحاجات والحيوانات"],["the beach where we swim","where للأماكن"]],
 tip:"بصّي على الكلمة اللي قبل الفراغ: بني آدم؟ who. حاجة أو حيوان؟ which. مكان بيحصل فيه حاجة؟ where.",
 R:{"h":["بنوصف مين هنا؟ الكلمة اللي قبل الفراغ بني آدم؟","الكلمة اللي قبل الفراغ شخص: who."],"w":["الكلمة اللي قبل الفراغ حاجة أو حيوان؟","حاجة أو حيوان: which."],"r":["ده مكان بيحصل فيه حاجة؟","مكان بيحصل فيه الفعل: where."]},
@@ -336,7 +336,7 @@ I have a toy [who] makes noise.|which|where;when|w
 This is the room [which] we sleep.|where|who;what|r`,
 w:``},
 
-{id:'lw',badge:"so",b:2,t:"and / but / because / so",ar:"أدوات الربط",
+{id:'lw',late:[10,0],badge:"so",b:2,t:"and / but / because / so",ar:"أدوات الربط",
 rows:[["pens and pencils","and للإضافة: فكرتين شبه بعض"],["The shoes are nice, but they are small.","but للتضاد: فكرتين عكس بعض"],["I laughed because it was funny.","because بييجي بعدها السبب"],["I was late, so I ran.","so بييجي بعدها النتيجة"]],
 tip:"اسألي نفسك: «ليه؟» يبقى because، و«طب وبعدين حصل إيه؟» يبقى so.",
 R:{"a":["الفكرتين شبه بعض وبنزوّد واحدة على التانية؟","بنزوّد فكرة شبه الأولى: and."],"b":["الجزء التاني عكس اللي كنا متوقعينه؟","فكرتين عكس بعض: but."],"c":["الجزء التاني بيرد على سؤال «ليه؟»","بعد الفراغ فيه السبب: because."],"s":["إيه اللي حصل بسبب الجزء الأول؟ الجزء التاني نتيجة.","بعد الفراغ فيه النتيجة: so."]},
@@ -370,7 +370,7 @@ I like cats, [so] I don't like snakes.|but|because;or|b
 She is crying [so] she lost her doll.|because|but;or|c`,
 w:``},
 
-{id:'mv',badge:"can",b:2,t:"will / can / might / must",ar:"الأفعال الناقصة",
+{id:'mv',late:[10,0],badge:"can",b:2,t:"will / can / might / must",ar:"الأفعال الناقصة",
 rows:[["I will call you tonight.","will للمستقبل الأكيد"],["Ducks can swim.","can للقدرة: يقدر"],["We might be late.","might للاحتمال: يمكن"],["You must stop at a red light.","must للضرورة: لازم"],["must stop","بعدها المصدر من غير to"]],
 tip:"might واحد متردد دايمًا يقول «يمكن»، و must زي ماما: «لازم يعني لازم»!",
 R:{"bs":["الفعل ده ورا can أو must. ييجي بشكله العادي ولا بزيادة؟", "بعد can و must الفعل بييجي في المصدر، من غير s ومن غير to."],"mu":["ده قانون أو حاجة ضرورية؟","حاجة ضرورية ولازم تتعمل: must."],"ca":["بنتكلم عن حاجة يقدروا يعملوها؟","قدرة: can."],"cn":["يقدروا يعملوا كده ولا مايقدروش؟","مايقدروش: can’t."],"mi":["اللي بيتكلم مش متأكد. أنهي كلمة معناها «يمكن»؟","احتمال مش أكيد: might."],"wi":["كلام عن المستقبل، وهو أكيد أو وعد.","مستقبل أكيد أو وعد: will."],"mn":["ده حاجة تنفع ولا ممنوعة؟","حاجة ممنوعة: must not."],"de":["بعد رحلة طويلة إحنا شبه متأكدين إن الواحد تعبان.","must هنا معناها «أكيد إنت تعبان»."]},
@@ -404,7 +404,7 @@ You must [to listen] to your teacher.|listen|listens;listening|bs
 Babies [must] drive cars.|can't|will;might|cn`,
 w:``},
 
-{id:'pb',badge:"did",b:2,t:"Past simple 2",ar:"الماضي البسيط 2",
+{id:'pb',late:[10,0],badge:"did",b:2,t:"Past simple 2",ar:"الماضي البسيط 2",
 rows:[["We painted the wall last month.","الفعل في التصريف التاني"],["They didn’t sleep.","النفي: didn’t + المصدر"],["Did you see the rainbow?","السؤال: Did + الفاعل + المصدر"],["yesterday, last week, ago, in 2010","كلمات بتقول إن ده ماضي"]],
 tip:"لو شفتي yesterday أو last أو ago، اركبي آلة الزمن وارجعي للماضي!",
 R:{"in":["قبل الفعل فيه didn’t. الفعل يرجع لإيه؟", "بعد didn’t الفعل بييجي في المصدر."],"ed":["دوّري على كلمة الوقت: ده ماضي، والفعل منتظم.","ماضي بفعل منتظم: آخره ed."],"ir":["الدرس ده عن الماضي، والفعل شاذ. إيه التصريف التاني بتاعه؟","فعل شاذ في التصريف التاني."],"did":["سؤال في الماضي بفعل عادي. إيه المساعد؟","سؤال في الماضي: did."],"dn":["نفي في الماضي، والفعل اللي بعده في المصدر.","نفي في الماضي: didn’t."],"ws":["فعل be في الماضي مع مفرد.","مع المفرد: was."],"wr":["فعل be في الماضي مع جمع.","مع الجمع: were."]},
@@ -438,7 +438,7 @@ I [buyed] a ball last week.|bought|buy;buys|ir
 Where [do] you go last night?|did|does;are|did`,
 w:``},
 
-{id:'pp',badge:"have",b:2,t:"Present perfect",ar:"المضارع التام",
+{id:'pp',late:[10,0],badge:"have",b:2,t:"Present perfect",ar:"المضارع التام",
 rows:[["I / You / We / They have + P.P.","have مع الجمع و I و you"],["He / She / It has + P.P.","has مع المفرد"],["ever, never, just, already, yet","كلمات بتدل عليه"],["for 5 years","for + مدة"],["since 2015","since + نقطة بداية"]],
 tip:"for = فترة، و since = Start. وبعد have أو has دايمًا التصريف التالت.",
 R:{"hv":["الفاعل I أو you أو جمع: have ولا has؟","مع I / you / we / they بنقول have."],"hs":["الفاعل مفرد: have ولا has؟","مع he / she / it بنقول has."],"p3":["قبل الفراغ فيه have أو has، يبقى محتاجين أنهي تصريف؟","بعد have أو has بييجي التصريف التالت."],"ju":["تلات كلمات منهم للماضي البسيط. أنهي كلمة معناها «لسه حالًا»؟","just معناها «لسه حالًا» وبتيجي مع المضارع التام."],"nv":["تلات كلمات منهم للماضي البسيط. أنهي كلمة معناها «عمره ما…»؟","never بتيجي مع المضارع التام."],"fo":["تقدري تعدّيها؟ دي مدة ولا نقطة بداية؟","مدة من الزمن: for."],"si":["دي مدة ولا نقطة بداية؟","نقطة بداية: since."]},
@@ -472,7 +472,7 @@ I have [ate] my sandwich.|eaten|eat;eating|p3
 We have lived here [since] ten years.|for|ago;from|fo`,
 w:``},
 
-{id:'c1',badge:"will",b:2,t:"First conditional",ar:"الحالة الشرطية الأولى",
+{id:'c1',late:[10,0],badge:"will",b:2,t:"First conditional",ar:"الحالة الشرطية الأولى",
 rows:[["If + present simple, will + inf.","حاجة ممكن تحصل"],["If you run, you will catch the bus.","بنحط فاصلة لو بدأنا بـ If"],["She will cry if you shout.","من غير فاصلة لو if في النص"]],
 tip:"if و will مابيحبوش يقعدوا في نص واحد: جنب if مضارع، و will في النص التاني!",
 R:{"w":["إنتي في النص اللي مافيهوش if. ييجي إيه هنا؟","النص البعيد عن if بياخد will + المصدر."],"p":["إنتي جنب if على طول. هنا ييجي will ولا المضارع؟","بعد if بييجي المضارع البسيط."],"ps":["إنتي جنب if، والفاعل مفرد. ماتنسيش اللي المضارع بيحتاجه مع المفرد!","بعد if مضارع بسيط، ومع المفرد s أو es أو is."]},
@@ -506,7 +506,7 @@ If you study, you [passed] the exam.|will pass|passing;passes|w
 If she [come] early, we will play.|comes|came;coming|ps`,
 w:``},
 
-{id:'c2',badge:"would",b:2,t:"Second conditional",ar:"الحالة الشرطية الثانية",
+{id:'c2',late:[10,0],badge:"would",b:2,t:"Second conditional",ar:"الحالة الشرطية الثانية",
 rows:[["If + past simple, would + inf.","حاجة خيالية أو مستحيلة"],["If I were a cat, I would sleep all day.","were مع كل الضمائر"],["If dogs wore shoes, we would laugh.","would في النص التاني"]],
 tip:"دي حالة الأحلام: لو كنت عصفورة… لو معايا مليون جنيه… بعد if ماضي، وفي الحلم would!",
 R:{"w":["إنتي في النص اللي مافيهوش if. مين صاحبة will في عالم الخيال؟","النص البعيد عن if بياخد would + المصدر."],"p":["إنتي جنب if في جملة خيالية. نستخدم أنهي زمن؟","بعد if بييجي الماضي البسيط."],"we":["فعل be بعد if الخيالية ليه شكل واحد مع كل الضمائر.","بعد if الخيالية بنقول were مع كل الضمائر."]},
@@ -540,7 +540,7 @@ If I had a million pounds, I [will buy] a ship.|would buy|buying;buys|w
 If he [has] wings, he would fly.|had|have;having|p`,
 w:``},
 
-{id:'rs',badge:"“ ”",b:2,t:"Reported speech",ar:"الكلام غير المباشر",
+{id:'rs',late:[10,0],badge:"“ ”",b:2,t:"Reported speech",ar:"الكلام غير المباشر",
 rows:[["like → liked","المضارع بيبقى ماضي"],["am / is → was, are → were","فعل be بيرجع للماضي"],["will → would, can → could","الأفعال الناقصة بترجع كمان"],["I → he / she, my → his / her","الضمائر بتتغيّر"],["She said (that)…, She told us (that)…","بعد told بييجي شخص، وبعد said مابيجيش شخص على طول"]],
 tip:"وإنتي بتنقلي كلام حد، ارجعي بالفعل خطوة لورا… زي جمل شاف قطة!",
 R:{"v":["بصّي على الفعل اللي جوه علامات التنصيص، وارجعي بيه خطوة للماضي.","المضارع البسيط بيبقى ماضي بسيط."],"ws":["جوه علامات التنصيص فيه am. إيه الماضي بتاعها مع المفرد؟","am / is بتبقى was."],"wr":["جوه علامات التنصيص فيه are. إيه الماضي بتاعها؟","are بتبقى were."],"c":["can ترجع خطوة لورا تبقى إيه؟","can بتبقى could."],"w":["will ترجع خطوة لورا تبقى إيه؟","will بتبقى would."],"sd":["فيه شخص (me / him) بعد الفراغ على طول؟ لأ.","مافيش شخص بعد الفراغ: said."],"to":["بصّي بعد الفراغ على طول: فيه شخص!","بعد الفراغ شخص (me / us): told."],"dn":["don’t في المضارع. شكلها إيه في الماضي؟","don’t بتبقى didn’t."]},
@@ -572,7 +572,7 @@ Mona [said] me that she was ill.|told|says;say|to
 Omar said he [can] swim.|could|will;is|c`,
 w:``},
 
-{id:'qt',badge:"…?",b:2,t:"Question tags",ar:"الأسئلة المذيلة",
+{id:'qt',late:[10,0],badge:"…?",b:2,t:"Question tags",ar:"الأسئلة المذيلة",
 rows:[["Your cat can jump, can’t it?","جملة مثبتة: الديل منفي"],["She isn’t angry, is she?","جملة منفية: الديل مثبت"],["You play chess, don’t you?","مافيش مساعد: do / does / did"],["Let’s eat, shall we?","Let’s ليها ديل لوحدها"]],
 tip:"الديل بيحب يعاند: الجملة تقول آه يقول لأ، والجملة تقول لأ يقول آه!",
 R:{"d":["الجملة مثبتة، والفعل عادي من غير مساعد. إيه المساعد مع الجمع؟ والديل يبقى منفي؟","فعل عادي مع you / they: الديل don’t."],"pos":["الجملة فيها n’t، يبقى الديل عكسها. خدي نفس المساعد من غير n’t.","الجملة منفية، فالديل مثبت بنفس المساعد."],"neg":["دوّري على المساعد في الجملة. الجملة مثبتة، يبقى نزوّد عليه إيه في الديل؟","الجملة مثبتة، فالديل منفي بنفس المساعد."],"sh":["Let’s حالة خاصة، ليها ديل واحد بنحفظه.","مع Let’s بنقول دايمًا shall we."]},

@@ -18,4 +18,7 @@ for(const id of[...list,'template']){const s=load(id+'/data.js','SUBJECT');let n
  reg=reg.replace(new RegExp(`(\\{id:'${id}'.*?lessons:)\\d+(,questions:)\\d+`),`$1${s.lessons.length}$2${n}`)}
 if(bad){console.log(bad,'problem(s). Nothing was changed.');process.exit(1)}
 wr('subjects.js',reg);const pages=['index.html','template/index.html',...list.map(i=>i+'/index.html')];
-const v=1+Math.max(...pages.map(p=>+(rd(p).match(/\?v=(\d+)/)||[0,0])[1]));for(const p of pages)wr(p,rd(p).replace(/\?v=\d+/g,'?v='+v));console.log('version',v);
+const v=1+Math.max(...pages.map(p=>+(rd(p).match(/\?v=(\d+)/)||[0,0])[1]));for(const p of pages)wr(p,rd(p).replace(/\?v=\d+/g,'?v='+v));// the list of files kept for offline use
+const files=new Set();for(const p of pages.filter(p=>!p.startsWith('template'))){const d=p.replace('index.html','');files.add('./'+d);for(const m of rd(p).matchAll(/(?:src|href)="([^":]+\.(?:js|css|svg|webmanifest|png)[^"]*)"/g)){const f=(d+m[1]).replace(/[^/]+\/\.\.\//,'');files.add('./'+f)}}
+for(const f of fs.readdirSync(new URL('assets/fonts/',root)))if(f.endsWith('.woff2'))files.add('./assets/fonts/'+f);
+wr('sw.js',rd('sw.js').replace(/const V=.*?,FILES=\[.*?\];/s,`const V=${v},FILES=${JSON.stringify([...files])};`));console.log('version',v,files.size,'files offline');
