@@ -8,7 +8,7 @@ dir:"ltr",
 voice:"en-US",
 intro:"أنا فصيح، الجمل الوحيد اللي بيفهم جرامر إنجليزي… يعني، تقريبًا!",
 ask:{"m":"Choose the correct answer","w":"Write the correct form of the word in brackets"},
-parts:["Part 1","Part 2"],
+parts:["Connect","Connect Plus"],
 lessons:[
 {id:'ps',badge:"-s",b:1,t:"Present simple",ar:"المضارع البسيط",
 rows:[["I / We / You / They + play","الفعل زي ما هو في المصدر"],["He / She / It + plays","بنزوّد s للفعل"],["goes, watches, brushes, passes","بنزوّد es بعد ss, sh, ch, o, x, z"],["study → studies","حرف ساكن وبعده y: نشيل y ونكتب ies"],["play → plays","حرف متحرك وبعده y: نزوّد s بس"]],
