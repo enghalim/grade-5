@@ -99,7 +99,7 @@ try{P=JSON.parse(localStorage.getItem('g5-english'))||{};snd=localStorage.getIte
 const save=()=>{try{localStorage.setItem('g5-english',JSON.stringify(P))}catch(e){}};
 const won=()=>all.filter(i=>P[i]===1).length,bad=()=>all.filter(i=>P[i]===0);
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},one=a=>a[Math.random()*a.length|0];
-const G=[[10,'نظارة شمسية'],[35,'ربطة عنق'],[70,'طربوش'],[110,'سماعات'],[all.length,'تاج الملوك']];
+const G=[[10,'نظارة شمسية'],[50,'ربطة عنق'],[120,'طربوش'],[250,'سماعات'],[all.length,'تاج الملوك']];
 
 function camel(m='idle'){const n=won(),h=i=>n>=G[i][0];
 return `<svg class="camel" viewBox="0 0 200 200" role="img" aria-label="الجمل فصيح">

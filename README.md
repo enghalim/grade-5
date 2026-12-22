@@ -4,7 +4,7 @@ Free review games for Grade 5, with hints and explanations in Arabic.
 
 | Subject | Folder | Content |
 | --- | --- | --- |
-| English grammar | `english/` | 15 lessons, 150 questions, mixed exam, mistakes round |
+| English grammar | `english/` | 15 lessons, 467 questions, mixed exam, mistakes round |
 
 No build step and no server: open `index.html`, or host the folder on GitHub Pages.
 Progress is saved only in each player's browser.
