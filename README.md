@@ -20,3 +20,5 @@ Add new questions at the end of a list, because saved progress follows their ord
 
 ## Add a subject
 Create a folder with its own `index.html`, then add a link to it in the main `index.html`.
+
+After changing `data.js`, raise the number in `data.js?v=2` in `english/index.html`, so browsers load the new questions.
