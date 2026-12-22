@@ -30,7 +30,7 @@ function speak(s){if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthe
 // ---------- shell ----------
 const sndB=()=>`<button class="icon" id="snd" aria-pressed="${snd}" aria-label="${tr("الصوت","Sound")}">${snd?I.on:I.off}</button>`;
 function shell(quiz){
- $('top').innerHTML=`<header class="bar${quiz?' inq':''}"><div class="wrap"><a class="logo" href="${ROOT}">${camel()}<span>فصيح</span><small>${tr("مراجعة خامسة ابتدائي","Grade 5 review")}</small></a>${quiz?'':`<div class="seg" role="group" ${A} aria-label="مين بيلعب؟"><button data-sex="f" aria-pressed="${sex=='f'}">بنت</button><button data-sex="m" aria-pressed="${sex=='m'}">ولد</button></div>`}${quiz?"":sndB()}</div></header>`;
+ $('top').innerHTML=`<header class="bar${quiz?' inq':''}"><div class="wrap"><a class="logo" href="${ROOT}">${camel()}<span>فصيح</span><small>${tr("مراجعة خامسة ابتدائي","Grade 5 review")}</small></a>${quiz?'':`<div class="seg" role="group" aria-label="${tr("مين بيلعب؟","Who is playing?")}"><button data-sex="f" aria-pressed="${sex=='f'}">${tr("بنت","Girl")}</button><button data-sex="m" aria-pressed="${sex=='m'}">${tr("ولد","Boy")}</button></div>`}${quiz?"":sndB()}</div></header>`;
  $('end').innerHTML=quiz?'':`<footer><div class="wrap"><span>${tr("لعبة مراجعة مجانية لخامسة ابتدائي","A free Grade 5 review game")}</span><span>${tr("تقدّمك متسجّل على الجهاز ده بس","Your progress is saved on this device only")}</span></div></footer>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#snd,[data-sex]');if(!b)return;
  if(b.id=='snd'){snd=!snd;store.set('g5-snd',snd?'1':'0');if(!snd&&voice)speechSynthesis.cancel();b.innerHTML=snd?I.on:I.off;b.setAttribute('aria-pressed',snd);fx.pop()}
