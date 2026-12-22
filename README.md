@@ -30,4 +30,4 @@ One question per line. `_` marks the gap; a question without `_` is asked as it 
 `rule` is a code in the lesson's `R`, which holds `[hint, explanation]`.
 Add new questions at the end of a list and never reuse a lesson `id`, because saved progress follows their order.
 
-Arabic text is written to a girl. Words that change for a boy are listed in `MW` in `assets/app.js`.
+Arabic text is in Egyptian Arabic and written to a girl. Words that change for a boy are listed in `MW` in `assets/app.js`.
