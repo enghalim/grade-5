@@ -7,7 +7,7 @@ let reg=rd('subjects.js'),bad=0;const fail=(...a)=>{bad++;console.log('ERROR',..
 const list=load('subjects.js','SUBJECTS').map(s=>s.id);
 for(const id of[...list,'template']){const s=load(id+'/data.js','SUBJECT');let n=0,x=0;const ids=new Set();
  if(s.id!=id)fail(id,'id does not match its folder');
- for(const t of s.lessons){if(ids.has(t.id))fail(id,'repeated lesson id',t.id);ids.add(t.id);if(['map','faseeh','quiz','result'].includes(t.id))fail(id,'reserved lesson id',t.id);if(!s.parts[t.b-1])fail(id,t.id,'unknown part',t.b);const seen=new Set();
+ for(const t of s.lessons){if(ids.has(t.id))fail(id,'repeated lesson id',t.id);ids.add(t.id);if(['map','faseeh','quiz','result'].includes(t.id))fail(id,'reserved lesson id',t.id);if(!s.parts[t.b-1])fail(id,t.id,'unknown part',t.b);const seen=new Set();for(const l of(t.e||'').split('\n').filter(Boolean))if(l.split('|').length!=2)fail(id,t.id,'check the common mistake line:',l);
   for(const l of(t.x||'').split('\n').filter(Boolean)){const p=l.split('|');x++;if(p.length!=4||!/^[^\[]*\[[^\]]+\][^\[]*$/.test(p[0])||!t.R[p[3]]||new Set([p[1],...p[2].split(';')]).size<3)fail(id,t.id,'check the find-the-mistake line:',l)}
   for(const k of['m','w'])for(const l of(t[k]||'').split('\n').filter(Boolean)){n++;const p=l.split('|');
    if(p.length!=4){fail(id,t.id,'needs 4 fields:',l);continue}

@@ -1,4 +1,6 @@
-# Grade 5 review games
+# فصيح ولخبطة: Grade 5 review games
+
+«من اللخبطة للفصاحة»
 
 https://enghalim.github.io/grade-5/
 
@@ -33,6 +35,7 @@ One question per line. `_` marks the gap; a question without `_` is asked as it 
 `rule` is a code in the lesson's `R`, which holds `[hint, explanation]`.
 Add new questions at the end of a list and never reuse a lesson `id`, because saved progress follows their order.
 
+`e` (optional) lists the usual mistakes on the lesson card: `wrong|right`.
 `late:[a,b]` in a lesson moves the first `a` choose questions and `b` write questions to the end of it.
 
 Arabic text is in Egyptian Arabic and written to a girl. Words that change for a boy are listed in `MW` in `assets/app.js`.

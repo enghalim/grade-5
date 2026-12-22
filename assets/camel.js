@@ -15,24 +15,32 @@ const camel=(m='idle',wear=[])=>{const h=i=>wear.includes(i);return `<svg class=
 ${h('scarf')?'<path d="M62 152Q100 172 138 152L140 172Q100 190 60 172Z" fill="#1f8a70"/><path d="M112 172L134 168L138 200H116Z" fill="#17705a"/>':h('bow')?'<path d="M100 172L68 156V190ZM100 172L132 156V190Z" fill="#d4145f"/><circle cx="100" cy="172" r="8" fill="#9c0d45"/>':''}${zzz(m)}</svg>`};
 
 // the whole camel. at = extra attributes, such as width and height
-const camelFull=(m='idle',wear=[],at='class="camel full"')=>{const h=i=>wear.includes(i),
+const camelFull=(m='idle',wear=[],at='class="camel full"',rider='')=>{const h=i=>wear.includes(i),
 leg=(x,c,k)=>`<g class="lg ${k}"><path d="M${x} 184H${x+25}L${x+21} 226L${x+23} 262H${x+4}L${x+5} 226Z" fill="${c}"/>${h('sneakers')?`<path d="M${x-3} 256H${x+25}V276H${x-9}Q${x-10} 264 ${x-3} 262Z" fill="#e8344e"/><path d="M${x-9} 271H${x+25}V278H${x-9}Z" fill="#fff"/>`:`<path d="M${x+1} 260H${x+25}L${x+27} 276H${x-3}Z" fill="#6b3b17"/>`}</g>`;
-return `<svg ${at} viewBox="0 0 300 282" role="img" aria-label="الجمل فصيح"><g class="bd"><g class="tail"><path d="M262 140Q290 156 280 196" fill="none" stroke="#a96d33" stroke-width="8" stroke-linecap="round"/><path d="M272 190H288L284 216H274Z" fill="#7a4a20"/></g>
+return `<svg ${at} viewBox="${rider?'0 -34 300 316':'0 0 300 282'}" role="img" aria-label="${rider?'فصيح ولخبطة':'الجمل فصيح'}"><g class="bd"><g class="tail"><path d="M262 140Q290 156 280 196" fill="none" stroke="#a96d33" stroke-width="8" stroke-linecap="round"/><path d="M272 190H288L284 216H274Z" fill="#7a4a20"/></g>
 ${leg(136,'#a96d33','b')}${leg(226,'#a96d33','')}
 <path d="M84 160Q92 128 130 122Q146 66 184 66T236 120Q270 128 268 164Q266 208 222 208H122Q82 204 84 160Z" fill="#c98a4b"/><path d="M100 194Q180 176 266 176Q260 208 222 208H122Q108 206 100 194Z" fill="#a96d33"/><path d="M150 108Q160 80 184 79" fill="none" stroke="#e3b277" stroke-width="7" stroke-linecap="round"/>
 ${h('saddle')?'<path d="M138 104Q146 68 184 66T232 106L240 178Q186 196 132 178Z" fill="#c21f4f"/><path d="M135 142Q186 160 236 142L238 158Q186 176 134 158Z" fill="#ffd23f"/><path d="M134 178L138 192M152 184L154 198M172 188V202M194 188V202M214 184L212 198M236 178L232 192" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>':''}
 ${leg(106,'#c98a4b','')}${leg(200,'#c98a4b','b')}
 <g class="hd"><path d="M86 196Q42 164 56 96H108Q106 136 140 152Z" fill="#c98a4b"/><path d="M92 100H108Q106 136 140 152L118 178Q88 150 92 100Z" fill="#a96d33"/><g transform="translate(2 8) scale(.8)">${camelHead(m,h)}</g>
-${h('scarf')?'<path d="M54 128Q82 146 108 126L114 144Q86 166 56 146Z" fill="#1f8a70"/><path d="M62 146L82 154L74 190L56 182Z" fill="#17705a"/>':h('bow')?'<path d="M82 142L58 130V156ZM82 142L106 130V156Z" fill="#d4145f"/><circle cx="82" cy="142" r="6.500" fill="#9c0d45"/>':''}</g></g>${zzz(m)}${m=='dance'?'':''}</svg>`};
+${h('scarf')?'<path d="M54 128Q82 146 108 126L114 144Q86 166 56 146Z" fill="#1f8a70"/><path d="M62 146L82 154L74 190L56 182Z" fill="#17705a"/>':h('bow')?'<path d="M82 142L58 130V156ZM82 142L106 130V156Z" fill="#d4145f"/><circle cx="82" cy="142" r="6.500" fill="#9c0d45"/>':''}</g>${rider?`<g class="rider"><g transform="translate(236 -34) scale(-1 1)">${rider}</g></g>`:''}</g>${zzz(m)}</svg>`};
+// both of them: he stands on the hump. bm = the bird's mood
+const RIDE='width="94" height="103"';
+const duo=(m='idle',wear=[],stage=1,bm=m=='sad'?'sad':m,at)=>camelFull(m,wear,at||'class="camel full"',bird(bm,stage,RIDE));
+// small badge for the header and the app icon
+const badge=()=>`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#ffc070"/><svg x="-14" y="22" width="186" height="186" viewBox="0 0 200 200"><path d="M62 200Q70 150 66 110H134Q130 150 142 200Z" fill="#c98a4b"/><path d="M112 110H134Q130 150 142 200H118Q110 150 112 110Z" fill="#a96d33"/>${camelHead('happy',()=>false)}</svg><g transform="translate(206 92) scale(-1 1)">${bird('happy',1,'width="104" height="114"')}</g></svg>`;
 
-// Lakhbata the hoopoe, who mixes everything up
-const bird=(m='idle')=>`<svg class="bird" viewBox="0 0 140 140" role="img" aria-label="الهدهد لخبطة"><g class="crest"><path d="M72 40Q44 26 40 4Q62 8 74 34Z" fill="#e8813a"/><path d="M76 38Q62 14 70 -2Q86 10 84 36Z" fill="#f2994a"/><path d="M82 38Q86 12 104 6Q106 26 92 42Z" fill="#e8813a"/><path d="M40 4L50 7L46 16ZM70 -2L77 6L68 9ZM104 6L103 17L96 11Z" fill="#2a1a18"/></g>
+// Lakhbata the hoopoe, who mixes everything up. m = idle | happy | sad | shock | proud | sleep. stage: 0 messy, 1 focused, 2 graduate
+const bird=(m='idle',stage=1,at='class="bird" role="img" aria-label="الهدهد لخبطة"')=>`<svg ${at} viewBox="0 -14 140 154"><g class="crest"${m=='sad'?' transform="rotate(-38 82 40)"':''}><path d="M72 40Q44 26 40 4Q62 8 74 34Z" fill="#e8813a"/><path d="M76 38Q62 14 70 -2Q86 10 84 36Z" fill="#f2994a"/><path d="M82 38Q86 12 104 6Q106 26 92 42Z" fill="#e8813a"/><path d="M40 4L50 7L46 16ZM70 -2L77 6L68 9ZM104 6L103 17L96 11Z" fill="#2a1a18"/></g>
 <path d="M30 108L6 124L14 130L40 118Z" fill="#2a1a18"/><path d="M12 122L18 128M22 116L28 123" stroke="#fff" stroke-width="4"/>
+${stage==0?'<path d="M22 22L56 38" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><path d="M20 15L13 18L20 25Z" fill="#2a1a18"/>':''}
 <path d="M54 58Q58 34 82 34T110 60Q114 78 100 92Q88 118 58 118T26 100Q30 74 54 58Z" fill="#f2a765"/><path d="M64 116Q92 110 98 84Q84 98 62 96Z" fill="#fbe0c0"/>
-<path d="M30 100Q32 72 60 70Q74 84 62 102Q48 114 30 100Z" fill="#2a1a18"/><path d="M40 80L66 88M34 90L62 99" stroke="#fff" stroke-width="6"/>
-<path d="M106 58Q130 62 138 78Q118 74 104 70Z" fill="#4a3a36"/>${m=='happy'?'<path d="M104 72Q116 78 126 88Q112 86 102 78Z" fill="#4a3a36"/>':''}
-<circle cx="88" cy="58" r="11" fill="#fff"/><circle cx="${m=='sad'?86:92}" cy="${m=='sad'?63:58}" r="5" fill="#2a1a18"/>${m=='sad'?'<path d="M76 54Q88 42 99 53Z" fill="#e8813a"/>':''}<ellipse cx="80" cy="74" rx="6" ry="4" fill="#ef8f7a"/>
-<path d="M56 117V132M50 134H64M74 116V132M68 134H82" stroke="#8a5a3a" stroke-width="4" stroke-linecap="round"/></svg>`;
+${stage==0?'<path d="M74 104q6 7 12 -1M88 92q6 5 8 -4" fill="none" stroke="#2f5fbd" stroke-width="4" stroke-linecap="round"/>':''}
+<g class="wing"><path d="M30 100Q32 72 60 70Q74 84 62 102Q48 114 30 100Z" fill="#2a1a18"/><path d="M40 80L66 88M34 90L62 99" stroke="#fff" stroke-width="6"/></g>
+${m=='happy'||m=='shock'?'<path d="M106 57Q130 56 140 66Q120 70 104 69Z" fill="#4a3a36"/><path d="M104 72Q116 80 124 92Q110 88 102 78Z" fill="#4a3a36"/>':'<path d="M106 58Q130 62 138 78Q118 74 104 70Z" fill="#4a3a36"/>'}
+${m=='sleep'||m=='proud'?`<path d="M78 ${m=='proud'?61:56}Q88 ${m=='proud'?50:67} 98 ${m=='proud'?61:56}" fill="none" stroke="#2a1a18" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="88" cy="58" r="${m=='shock'?14:11}" fill="#fff"/><circle cx="${m=='sad'?86:m=='shock'?89:92}" cy="${m=='sad'?63:58}" r="${m=='shock'?4:5}" fill="#2a1a18"/>${m=='sad'?'<path d="M76 54Q88 42 99 53Z" fill="#e8813a"/>':''}`}<ellipse cx="80" cy="76" rx="${m=='sad'?8:6}" ry="${m=='sad'?5:4}" fill="${m=='sad'?'#e8573f':'#ef8f7a'}"/>
+<path d="M56 117V132M50 134H64M74 116V132M68 134H82" stroke="#8a5a3a" stroke-width="4" stroke-linecap="round"/>${stage==0?'<path d="M50 126H63V137H48Z" fill="#cf1259"/><path d="M68 126H81V137H66Z" fill="#2f9fbd"/>':''}
+${stage==2?'<circle cx="88" cy="58" r="15" fill="none" stroke="#2a1a18" stroke-width="4"/><path d="M56 26L90 13L124 26L90 39Z" fill="#0b5a54"/><path d="M74 33V45Q90 53 106 45V33L90 39Z" fill="#08443f"/><path d="M120 27V45" stroke="#ffd23f" stroke-width="4"/><circle cx="120" cy="48" r="5" fill="#ffd23f"/>':''}</svg>`;
 
 // Wardrobe, in the order it is won: name, Arabic, English, slot (one item per slot), share of the subject solved
 const ITEMS=[['glasses','نضارة شمس','sunglasses','face',.022],['sneakers','كوتشي','sneakers','feet',.054],['bow','بابيون','bow tie','neck',.11],['tarboosh','طربوش','tarboosh','hat',.19],['saddle','سرج ملوّن','colourful saddle','back',.3],['headphones','سماعات','headphones','ears',.45],['scarf','كوفية','scarf','neck',.69],['crown','تاج الملك','royal crown','hat',1]];

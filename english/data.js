@@ -28,6 +28,8 @@ Some children _ sports after school.|play|playing;plays;is playing|p
 My brother and I _ TV in the evening.|watch|watches;watching;is watching|we
 She _ her teeth every day.|brushes|brush;is brushing;brushed|es
 The girl _ healthy food every day.|eats|eating;eat;is eating|s`,
+e:`He play football.|He plays football.
+They goes home.|They go home.`,
 x:`My brother [go] to school by bus.|goes|going;gone|es
 The girls [plays] in the garden every day.|play|playing;is playing|p
 My sister [studys] maths every night.|studies|study;studying|y`,
@@ -70,6 +72,8 @@ Adam _ helpful at home. He helps his mom and dad.|is usually|usually is;never is
 Big fish _ smaller fish.|often eat|eat often;are often;often are|b
 We _ go to the beach in winter because it is cold.|never|always;usually;often|nv
 Owls are active at night. They _ for food then.|usually hunt|hunt usually;never hunt;hunt never|b`,
+e:`I drink always milk.|I always drink milk.
+She never is late.|She is never late.`,
 x:`We [go always] to the beach in summer.|always go|are always go;going always|b
 Dina [always is] happy.|is always|always are;are always|be
 Fish [always] walk on land.|never|usually;often|nv`,
@@ -133,6 +137,8 @@ We need _ eggs to make the cake.|some|a;an;any|s
 They don't have _ rice in the kitchen.|any|an;a;some|n
 _ fast food every day is an unhealthy habit.|Eating|Baking;Frying;Grilling|v1
 My mother _ me up early every day.|wakes|makes;gives;drives|v2`,
+e:`I have a apple.|I have an apple.
+I don't want some tea.|I don't want any tea.`,
 x:`I ate [a] orange.|an|many;any|an
 She doesn't have [some] milk.|any|a;an|n
 We bought [a] apples.|some|an;any|s`,
@@ -190,6 +196,8 @@ My friends _ happy and pleased in my birthday party last week.|were|did;are;have
 My mother didn't _ to the market yesterday.|go|went;goes;going|inf
 Three months ago, they _ a new school in my city.|built|building;builds;build|ir
 Yesterday, they went to the café and _ fresh juice.|drank|drinks;drink;drinking|ir`,
+e:`I didn't went.|I didn't go.
+She eated rice.|She ate rice.`,
 x:`They [goed] to the zoo yesterday.|went|go;goes|ir
 Did you [saw] the moon last night?|see|seen;seeing|inf
 We [was] at home last night.|were|is;are|wr`,
@@ -238,6 +246,8 @@ We usually play football _ 5 p.m.|at|on|t
 I see them more _ summer.|in|on|i
 I go to the beach _ July.|in|at|i
 I celebrate my birthday _ August 14th.|on|in|o`,
+e:`on the morning|in the morning
+in Monday|on Monday`,
 x:`My party is [in] Friday.|on|at;under|o
 I wake up [on] 7 o'clock.|at|in;under|t
 It is cold [at] winter.|in|on;under|i`,
@@ -264,6 +274,8 @@ R:{"er":["الصفة قصيرة. بنزوّد إيه في آخرها وإحنا 
 m:`An elephant is _ than a mouse.|heavier|heavy;heavyer;more heavy|y
 A lemon is _ than a peach.|smaller|small;more small;smallest|er
 My soup is hotter _ yours.|than|then;that;the|th`,
+e:`more big|bigger
+better then me|better than me`,
 x:`A horse is [biger] than a dog.|bigger|big;more big|db
 This bag is [expensiver] than that one.|more expensive|expensive;most expensive|mo
 Your drawing is [gooder] than mine.|better|good;more good|g`,
@@ -331,6 +343,8 @@ Sinai is the place _ mangrove trees grow.|where|when;who;which|r
 The teacher _ teaches us science is kind.|who|when;which;where|h
 I have a cat _ is white.|which|when;where;who|w
 This is the house _ my grandma lives.|where|who;when;which|r`,
+e:`the boy which runs|the boy who runs
+the city which I live|the city where I live`,
 x:`The man [which] drives the bus is kind.|who|where;when|h
 I have a toy [who] makes noise.|which|where;when|w
 This is the room [which] we sleep.|where|who;what|r`,
@@ -365,6 +379,8 @@ I was hungry, _ I ate a sandwich.|so|and;but;because|s
 We protect the sea _ fish live in it.|because|and;so;but|c
 My sister is short, _ I am tall.|but|because;so;and|b
 The test was easy, _ I got full marks.|so|and;but;because|s`,
+e:`It rained, because I got wet.|It rained, so I got wet.
+I ran so I was late.|I ran because I was late.`,
 x:`I was very thirsty, [because] I drank water.|so|but;or|s
 I like cats, [so] I don't like snakes.|but|because;or|b
 She is crying [so] she lost her doll.|because|but;or|c`,
@@ -399,6 +415,8 @@ Baby birds _ fly yet.|can't|will;must;might|cn
 You _ be tired after the long trip.|must|don't;won't;can't|de
 She _ come, but I am not sure.|might|can't;won't;must|mi
 Students _ listen to the teacher.|must|can't;won't;might|mu`,
+e:`She can to swim.|She can swim.
+He musts go.|He must go.`,
 x:`He can [swims] very fast.|swim|swimming;to swim|bs
 You must [to listen] to your teacher.|listen|listens;listening|bs
 Babies [must] drive cars.|can't|will;might|cn`,
@@ -433,6 +451,8 @@ I _ eat fish last night.|didn't|doesn't;don't;wasn't|dn
 Where _ you go last summer?|did|do;does;are|did
 The children _ in the sand for an hour.|played|plays;playing;play|ed
 He _ the news on the internet yesterday.|found|finds;find;finding|ir`,
+e:`Did you went?|Did you go?
+He taked my pen.|He took my pen.`,
 x:`She didn't [came] to the party.|come|comes;coming|in
 I [buyed] a ball last week.|bought|buy;buys|ir
 Where [do] you go last night?|did|does;are|did`,
@@ -467,6 +487,8 @@ He has _ been to Africa.|never|ago;last year;yesterday|nv
 I have _ the film three times.|watched|watching;watch;watches|p3
 They _ not visited the museum yet.|have|has;did;do|hv
 _ she finished her work?|Has|Did;Do;Have|hs`,
+e:`She have gone.|She has gone.
+since two hours|for two hours`,
 x:`She [have] finished her lunch.|has|having;is|hs
 I have [ate] my sandwich.|eaten|eat;eating|p3
 We have lived here [since] ten years.|for|ago;from|fo`,
@@ -501,6 +523,8 @@ I _ you if I finish my work early.|will call|calling;called;calls|w
 If he _ the bus, he will be late.|misses|missed;will miss;missing|ps
 They will visit the mine if they _ time.|have|had;will have;having|p
 If we cut down the trees, the birds _ homes.|will lose|losing;loses;lost|w`,
+e:`If it will rain, we…|If it rains, we…
+If I win, I call you.|If I win, I will call you.`,
 x:`If it [will rain], we will stay at home.|rains|rained;raining|ps
 If you study, you [passed] the exam.|will pass|passing;passes|w
 If she [come] early, we will play.|comes|came;coming|ps`,
@@ -535,6 +559,8 @@ If she _ my address, she would write to me.|knew|knows;knowing;will know|p
 I would be happy if I _ the competition.|won|winning;win;will win|p
 If they _ harder, they would finish early.|worked|work;will work;working|p
 If I found gold, I _ it to the museum.|would give|will give;gave;giving|w`,
+e:`If I am a bird, I would…|If I were a bird, I would…
+If I had time, I will…|If I had time, I would…`,
 x:`If I [am] a fish, I would live in the sea.|were|be;will be|we
 If I had a million pounds, I [will buy] a ship.|would buy|buying;buys|w
 If he [has] wings, he would fly.|had|have;having|p`,
@@ -567,6 +593,8 @@ He _ me that the museum was closed.|told|tells;say;said|to
 "I am a doctor," he said. He said he _ a doctor.|was|is;are;were|ws
 "I don't like fish," said Hoda. Hoda said she _ like fish.|didn't|doesn't;don't;wasn't|dn
 "I can play the guitar," said Ziad. Ziad said he _ play the guitar.|could|will;would;can|c`,
+e:`He said me that…|He told me that…
+She said she is tired.|She said she was tired.`,
 x:`Ali said he [is] hungry.|was|are;were|ws
 Mona [said] me that she was ill.|told|says;say|to
 Omar said he [can] swim.|could|will;is|c`,
@@ -601,6 +629,8 @@ Cars are made of metal, _?|aren't they|doesn't it;isn't it;don't they|neg
 You don't like cats, _ you?|do|are;will;don't|pos
 The weather is fine today, _ it?|isn't|does;is;can|neg
 We will be in grade six next year, _ we?|won't|will;don't;aren't|neg`,
+e:`You like it, isn't it?|You like it, don't you?
+He can't go, can't he?|He can't go, can he?`,
 x:`She is clever, [is] she?|isn't|doesn't;hasn't|neg
 You like tea, [aren't] you?|don't|isn't;doesn't|d
 He can't swim, [can't] he?|can|does;is|pos`,
