@@ -1,0 +1,125 @@
+// Shared engine: draws the home page (no SUBJECT) or a subject page (SUBJECT comes from its data.js).
+{
+const X=typeof SUBJECT=='undefined'?null:SUBJECT,ROOT=X?'../':'./',$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const json=(s,d)=>{try{return JSON.parse(s)||d}catch(e){return d}};
+let sex=store.get('g5-sex','f'),snd=store.get('g5-snd','1')!='0';
+
+// All text is written to a girl. g() turns it into the masculine for a boy.
+const MW={راجعي:'راجع',فكّري:'فكّر',احذري:'احذر',وتذكّري:'وتذكّر',انظري:'انظر',اقرئي:'اقرأ',ابحثي:'ابحث',انطقي:'انطق',اسألي:'اسأل',انتبهي:'انتبه',فاركبي:'فاركب',وارجعي:'وارجع',ارجعي:'ارجع',ترين:'ترى',تري:'ترى',تستطيعين:'تستطيع',تنقلين:'تنقل',تنسي:'تنسَ',غنية:'غنيًا',نائمة:'نائم',خذي:'خذ',أصلحي:'أصلح',ابدئي:'ابدأ',اختاري:'اختر',اختبري:'اختبر',اكتبي:'اكتب',تحقّقي:'تحقّق',اسمعي:'اسمع',ركّزي:'ركّز',تخبري:'تخبر',حاولي:'حاول',بطلة:'بطل',اسقيها:'اسقها',وستصبحين:'وستصبح',خبيرة:'خبيرًا',العبي:'العب',تعلّمي:'تعلّم',واضحكي:'واضحك',أكملي:'أكمل',اجمعي:'اجمع',تدرّبي:'تدرّب',أخطأتِ:'أخطأتَ',أنتِ:'أنتَ'};
+const g=s=>sex=='m'?s.replace(/[\p{L}\p{M}]+/gu,w=>MW[w]||w):s;
+// Arabic counting: 3 دروس, 15 درسًا, 100 درس
+const count=(n,[one,two,few,many,hund])=>{const r=n%100;return n==1?one:n==2?two:n+' '+(r>2&&r<11?few:r>10?many:hund)};
+const LES=['درس واحد','درسان','دروس','درسًا','درس'],QUE=['سؤال واحد','سؤالان','أسئلة','سؤالًا','سؤال'];
+
+const ic=(p,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${p}</svg>`;
+const I={on:ic('<path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),off:ic('<path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>'),next:ic('<path d="M14 6l-6 6 6 6"/>'),prev:ic('<path d="M10 6l6 6-6 6"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),bulb:ic('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3Z"/>'),exam:ic('<path d="M6 3h9l4 4v14H6Z"/><path d="M9.5 13l2 2 4-4.5"/>'),fix:ic('<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/>'),play:ic('<path d="M16 5l-10 7 10 7Z" fill="currentColor"/>'),star:ic('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.9-.8Z"/>')};
+const scene=`<svg class="sc" viewBox="0 0 1200 420" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><circle cx="470" cy="92" r="46" fill="#fff1c2"/><path d="M-40 380L130 190L300 380Z" fill="#edaa55"/><path d="M130 190L300 380H176Z" fill="#d1833b"/><path d="M250 380L410 218L570 380Z" fill="#e79a45"/><path d="M410 218L570 380H456Z" fill="#cb7a33"/><path d="M0 352Q300 312 600 350T1200 330V420H0Z" fill="#f0b254"/><path d="M0 390Q320 360 640 390T1200 380V420H0Z" fill="#2f9fbd"/><path d="M0 408Q320 390 640 408T1200 400V420H0Z" fill="#2387a3"/></svg>`;
+
+// ---------- sound ----------
+let ac;function tone(list){if(!snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();let t=ac.currentTime+.02;for(const[f,e,d,w]of list){const o=ac.createOscillator(),v=ac.createGain();o.type=w||'triangle';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(e,t+d);v.gain.setValueAtTime(.18,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
+const fx={ok:()=>tone([[523,523,.13],[659,659,.13],[784,1046,.28]]),no:()=>tone([[150,95,.22,'sawtooth'],[115,70,.38,'sawtooth']]),win:()=>tone([[523,523,.15],[523,523,.1],[659,659,.15],[784,784,.15],[1046,1046,.5]]),pop:()=>tone([[420,760,.09]]),tick:()=>tone([[500,500,.06]])};
+const voice='speechSynthesis'in window;
+function speak(s){if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=X.voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+// ---------- shell ----------
+const sndB=()=>`<button class="icon" id="snd" aria-pressed="${snd}" aria-label="الصوت">${snd?I.on:I.off}</button>`;
+function shell(quiz){
+ $('top').innerHTML=`<header class="bar${quiz?' inq':''}"><div class="wrap"><a class="logo" href="${ROOT}">${camel()}<span>فصيح</span><small>مراجعة الصف الخامس</small></a>${quiz?'':`<div class="seg" role="group" aria-label="من يلعب؟"><button data-sex="f" aria-pressed="${sex=='f'}">بنت</button><button data-sex="m" aria-pressed="${sex=='m'}">ولد</button></div>`}${quiz?"":sndB()}</div></header>`;
+ $('end').innerHTML=quiz?'':`<footer><div class="wrap"><span>لعبة مراجعة مجانية للصف الخامس</span><span>تقدّمك محفوظ على هذا الجهاز فقط</span></div></footer>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#snd,[data-sex]');if(!b)return;
+ if(b.id=='snd'){snd=!snd;store.set('g5-snd',snd?'1':'0');if(!snd&&voice)speechSynthesis.cancel();b.innerHTML=snd?I.on:I.off;b.setAttribute('aria-pressed',snd);fx.pop()}
+ else{sex=b.dataset.sex;store.set('g5-sex',sex);fx.pop();route(true);document.querySelector(`[data-sex=${sex}]`).focus()}});
+function draw(html,title,quiz){shell(quiz);$('app').innerHTML=html;document.title=title}
+
+// ---------- home page ----------
+const solved=id=>Object.values(json(store.get('g5-'+id),{})).filter(v=>v===1).length;
+function hub(){draw(`<div class="hero">${scene}<div class="wrap"><div class="tx"><h1>${g('راجعي دروسك واضحكي مع فصيح')}</h1><p>${g('ألعاب مراجعة قصيرة للصف الخامس. اختاري مادة، وفصيح يساعدك بالتلميحات والشرح بالعربية.')}</p><a class="btn hot" href="${SUBJECTS[0].id}/">${I.play}${g('العبي الآن')}</a></div><div class="cm">${camel('happy')}</div></div></div>
+<div class="wrap"><section class="s"><h2>المواد</h2><div class="subs">${SUBJECTS.map(s=>{const n=solved(s.id);return `<a class="card sub" href="${s.id}/"><div class="hd"><span class="badge" style="--c:${s.color}">${s.badge}</span><div><h3>${s.name}</h3><p>${s.topic}</p></div></div><p>${count(s.lessons,LES)}، ${count(s.questions,QUE)}، وامتحان مختلط</p><div><div class="meter"><i style="width:${n/s.questions*100}%"></i></div><span class="num">${n} / ${s.questions}</span></div></a>`}).join('')}
+<div class="card sub soon"><div class="hd"><span class="badge">+</span><div><h3>مواد جديدة</h3><p>في الطريق، فصيح يذاكرها الآن!</p></div></div></div></div></section>
+<section class="s"><h2>${g('كيف تلعبين؟').replace('تلعبين',sex=='m'?'تلعب':'تلعبين')}</h2><div class="steps"><div>${I.bulb}<span><h3>${g('اقرئي القاعدة')}</h3><p>كل درس يبدأ ببطاقة قصيرة وحيلة للتذكّر.</p></span></div><div>${I.play}<span><h3>${g('العبي جولة')}</h3><p>عشرة أسئلة في كل جولة، ومعها تلميح وشرح.</p></span></div><div>${I.star}<span><h3>${g('اجمعي الهدايا')}</h3><p>كل إجابة صحيحة تقرّب فصيح من نظارته وتاجه.</p></span></div></div></section></div>`,g('مراجعة الصف الخامس مع فصيح'))}
+
+if(!X){window.route=hub;hub()}else{
+// ---------- subject data ----------
+const KEY='g5-'+X.id,Q={};
+for(const t of X.lessons){t.q=[];for(const k of['m','w'])(t[k]||'').split('\n').filter(Boolean).forEach((l,i)=>{const[s,a,b,r]=l.split('|'),id=t.id+k+i;Q[id]=k=='m'?{id,t,s,k,a:[a],o:[a,...b.split(';')],r}:{id,t,s,k,br:a,a:b.split(';'),r};t.q.push(id)})}
+const all=Object.keys(Q),L=id=>X.lessons.find(t=>t.id==id),qd=`class="q" dir="${X.dir}" lang="${X.lang}"`;
+let P=json(store.get(KEY),{}),S=null,cur,tries,done;
+try{S=json(sessionStorage.getItem(KEY),null)}catch(e){}if(S&&!(S.ids||[]).every(i=>Q[i]))S=null;
+const save=()=>{store.set(KEY,JSON.stringify(P));keep()},keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const right=ids=>ids.filter(i=>P[i]===1).length,won=()=>right(all),bad=()=>all.filter(i=>P[i]===0);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},one=a=>a[Math.random()*a.length|0];
+// gifts are spread over the subject: early ones come quickly
+const G=[['نظارة شمسية',.022],['ربطة عنق',.11],['طربوش',.26],['سماعات',.54],['تاج الملوك',1]].map(([n,p])=>[n,Math.max(1,Math.round(p*all.length))]);
+const gifts=(n=won())=>G.filter(x=>n>=x[1]).length,cam=m=>camel(m,gifts());
+const col=t=>['#0b6b63','#7a2a5e','#1f5a96','#8a4b10'][(t.b-1)%4];
+
+const okL=['يا سلام! حتى سنامي يصفّق لك!','إجابة ألذّ من الكشري!','كنت سأقول نفس الإجابة… غالبًا!','توقفت عن المضغ من شدة الإعجاب!','صحيح! سأخبر كل جمال الصحراء!','بطلة! خذي رشفة ماء من سنامي… أمزح!','ممتاز! أسرع من جمل متأخر عن المدرسة!'],
+noL=['هممم… مضغت هذه الإجابة ولم يعجبني طعمها.','أوبس! أنا أيضًا أخطأت فيها مرتين… أو عشرين.','لا بأس! الجمل يقع ثم يقوم.','قريبة! هذه الإجابة عطشانة، اسقيها بالتلميح.'],
+stL=['هيا، أرني ذكاءك!','ركّزي… وأنا سأركّز في الأكل.','أعرف الإجابة، لكنني لن أقول!','سؤال لطيف مثل رموشي الطويلة.','خذي وقتك، الجمال لا تستعجل.'];
+
+// ---------- subject page ----------
+function home(){const n=won(),k=gifts(),nx=G[k],last=L(store.get(KEY+'-last','')),open=t=>t&&right(t.q)<t.q.length,to=open(last)?last:X.lessons.find(open)||X.lessons[0],b=bad().length;
+draw(`<div class="hero">${scene}<div class="wrap"><div class="tx"><h1>${X.title}: ${X.topic}</h1><p>${g(X.intro)}</p><a class="btn hot" href="#${to.id}">${I.play}<span>${g(n?'أكملي':'ابدئي')}: <bdi>${to.t}</bdi></span></a>
+<div class="gift">${nx?`<div><span>الهدية القادمة: ${nx[0]}</span><span class="num">${n} / ${nx[1]}</span></div><div class="meter"><i style="width:${n/nx[1]*100}%"></i></div>`:'أكملت كل الأسئلة! فصيح الآن ملك المادة بفضلك.'}</div></div><div class="cm">${cam(n?'happy':'idle')}</div></div></div>
+<div class="wrap"><div class="tools"><button class="card tool" data-go="x">${I.exam}<span><strong>امتحان مختلط</strong>${count(Math.min(20,all.length),QUE)} من كل الدروس، بدون تلميحات</span></button><button class="card tool" data-go="f" ${b?'':'disabled'}>${I.fix}<span><strong>${g('أصلحي أخطائي')}</strong>${b?count(b,QUE)+' في الانتظار':'لا توجد أخطاء الآن'}</span></button></div>
+${X.parts.map((p,i)=>`<section class="s"><h2>${p}</h2><div class="les">${X.lessons.filter(t=>t.b==i+1).map(t=>{const r=right(t.q);return `<a class="card le${r==t.q.length?' done':''}" href="#${t.id}"><span class="badge" style="--c:${col(t)}">${t.badge}</span><h3><bdi lang="${X.lang}">${t.t}</bdi></h3><span class="ar">${t.ar}</span><div class="meter"><i style="width:${r/t.q.length*100}%"></i></div><span class="num">${r} / ${t.q.length}</span></a>`}).join('')}</div></section>`).join('')}</div>`,`${X.title}: ${X.topic} | فصيح`)}
+
+// ---------- lesson page ----------
+function lesson(t){const i=X.lessons.indexOf(t),a=X.lessons[i-1],b=X.lessons[i+1],r=right(t.q);
+draw(`<div class="wrap"><a class="back" href="#">${I.prev}كل الدروس</a><div class="lh"><span class="badge" style="--c:${col(t)}">${t.badge}</span><div><h1><bdi lang="${X.lang}">${t.t}</bdi></h1><p>${t.ar}</p></div></div>
+<div class="two"><div class="card rules">${t.rows.map(([e,x])=>`<div><b ${qd}>${e.replace(/ → /g,'\u00a0→\u00a0')}</b><span${/[ء-ي]/.test(x)?'':' '+qd}>${g(x)}</span></div>`).join('')}</div>
+<div class="side"><div class="tip">${cam()}<p>${g(t.tip)}</p></div><div><div class="meter"><i style="width:${r/t.q.length*100}%"></i></div><span class="num">${r} / ${t.q.length}</span></div><p class="go"><button class="btn hot" data-go="t" data-id="${t.id}">${I.play}${g(r&&r<t.q.length?'أكملي الأسئلة':r?'العبي مرة أخرى':'ابدئي الأسئلة')}</button></p></div></div>
+<nav class="pn" aria-label="التنقل بين الدروس">${a?`<a class="back" href="#${a.id}">${I.prev}<bdi>${a.t}</bdi></a>`:'<span></span>'}${b?`<a class="back" href="#${b.id}"><bdi>${b.t}</bdi>${I.next}</a>`:''}</nav></div>`,`${t.t} | فصيح`)}
+
+// ---------- quiz ----------
+function begin(mode,tid){let ids;
+ if(mode=='t'){const q=L(tid).q,left=q.filter(i=>P[i]!==1);ids=(left.length?left:mix(q)).slice(0,10);store.set(KEY+'-last',tid)}
+ else if(mode=='f')ids=mix(bad()).slice(0,10);
+ else{const a=mix(X.lessons).map(t=>mix(t.q)),n=Math.min(20,all.length);ids=[];for(let r=0;ids.length<n;r++)for(const x of a)if(ids.length<n&&x[r])ids.push(x[r]);ids=mix(ids)}
+ if(!ids.length)return location.hash='';
+ S={mode,tid,ids,i:0,log:[],had:gifts()};keep();if(location.hash=='#quiz')show();else location.hash='quiz'}
+const full=(q,a)=>{a=a||q.a[0];if(!q.s.includes('_'))return q.s+' '+a;if(q.s[0]=='_')a=a[0].toUpperCase()+a.slice(1);return q.s.replace('_',()=>a)};
+function show(){cur=Q[S.ids[S.i]];tries=0;done=false;const q=cur,ex=S.mode=='x',N=S.ids.length;
+draw(`<div class="wrap qz"><div class="qt"><a class="icon" href="#${S.mode=='t'?S.tid:''}" aria-label="خروج">${I.x}</a><div class="dots" aria-hidden="true">${S.ids.map((_,i)=>`<i class="${i<S.i?ex?'x':S.log[i][1]?'g':'r':i==S.i?'n':''}"></i>`).join('')}</div><span class="num" aria-label="السؤال ${S.i+1} من ${N}">${S.i+1} / ${N}</span>${sndB()}</div>
+<div class="qb"><div class="card qc"><h1 class="chip">${ex?'امتحان مختلط':q.t.ar}</h1><p class="ask">${g(X.ask[q.k])}</p><p class="sen q" dir="${X.dir}" lang="${X.lang}">${esc(q.s).replace('_','<u>&nbsp;</u>')}</p>
+${q.k=='m'?`<div class="opts" dir="${X.dir}">${mix(q.o).map((o,i)=>`<button data-v="${esc(o)}"><kbd aria-hidden="true">${i+1}</kbd><span lang="${X.lang}">${esc(o)}</span></button>`).join('')}</div>`:`<form class="fm" dir="${X.dir}" autocomplete="off"><input id="ans" lang="${X.lang}" aria-label="${g('اكتبي الإجابة')}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn hot">${g('تحقّقي')}</button></form>`}
+<div id="fb" aria-live="polite"></div><div class="acts">${ex?'':`<button class="btn" id="hint">${I.bulb}تلميح</button>`}${voice?`<button class="btn" id="read">${I.on}${g('اسمعي')}</button>`:''}<button class="btn hot" id="nx" hidden></button></div></div>
+<div class="pal"><div class="cm" id="cm"></div><p class="bub" id="bub"></p></div></div></div>`,'سؤال '+(S.i+1)+' | فصيح',true);
+ if(q.br){const u=$('app').querySelector('.sen u');const e=document.createElement('em');e.textContent=' ('+q.br+')';u?u.after(e):$('app').querySelector('.sen').append(e)}
+ mood('idle',ex?'امتحان! أنا سأصمت… سأحاول على الأقل.':one(stL));if(q.k=='w'&&matchMedia('(hover:hover)').matches)$('ans').focus({preventScroll:true})}
+function mood(m,txt,c=''){const e=$('cm');e.innerHTML=cam(m);e.className='cm';void e.offsetWidth;e.className='cm '+c;$('bub').textContent=g(txt)}
+function fb(c,h,t){$('fb').innerHTML=`<div class="fb ${c}"><strong>${h}</strong><p>${g(t)}</p></div>`}
+// same answer in different typing: capitals, curly quotes, short forms, Arabic digits and vowel marks
+const norm=s=>s.toLowerCase().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[\u064b-\u0652ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/[’‘`´]/g,"'").replace(/n't\b/g,' not').replace(/[.?!,،؟](?!\d)/g,'').replace(/\s+/g,' ').trim();
+function tip(){const q=cur;let h=q.t.R[q.r][0];if(q.k=='w'&&tries>1)h+=' الإجابة تبدأ بـ '+q.a[0][0]+' وعدد حروفها '+q.a[0].replace(/[^\p{L}\p{N}]/gu,'').length+'.';fb(tries?'r':'',tries?'ليست هذه. تلميح:':'تلميح:',h)}
+function answer(v,btn){if(done||!v.trim())return;const q=cur,hit=q.a.find(a=>norm(a)==norm(v)),app=$('app');
+ if(!tries){P[q.id]=hit!=null?1:0;S.log[S.i]=[q.id,hit!=null?1:0,v];save()}tries++;
+ const lock=()=>app.querySelectorAll('.opts button,.fm *').forEach(b=>b.disabled=true);
+ if(S.mode=='x'){done=true;fx.tick();if(btn)btn.classList.add('pick');lock();return setTimeout(()=>{if(cur==q&&location.hash=='#quiz')next()},350)}
+ if(hit!=null||(q.k=='w'&&tries>2)){done=true;lock();const a=hit??q.a[0],u=app.querySelector('.sen u');if(u){u.textContent=q.s[0]=='_'?a[0].toUpperCase()+a.slice(1):a;u.className='k'}if(btn)btn.classList.add('k');
+  fb(hit!=null?'g':'r',hit!=null?'صحيح!':'الإجابة: '+esc(a),q.t.R[q.r][1]);if($('hint'))$('hint').hidden=true;
+  if(hit!=null){fx.ok();mood('happy',one(okL),'jump');if(snd)setTimeout(()=>{if(done&&cur==q&&location.hash=='#quiz')speak(full(q,a))},800)}else{fx.no();mood('sad','هذه صعبة، سنعود إليها لاحقًا معًا!','shake')}
+  const d=app.querySelector('.dots .n');d.className=S.log[S.i][1]?'g':'r';const n=$('nx');n.hidden=false;n.innerHTML=(S.i+1<S.ids.length?'التالي':'النتيجة')+I.next;n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'});return}
+ fx.no();if(btn){btn.disabled=true;btn.classList.add('no')}else $('ans').select();mood('sad',one(noL),'shake');tip()}
+function next(){if(++S.i<S.ids.length){keep();return show()}keep();location.replace('#result')}
+
+// ---------- result ----------
+function result(){const N=S.ids.length,n=S.log.filter(l=>l[1]).length,p=n/N,m=S.log.filter(l=>!l[1]),k=gifts();
+draw(`<div class="wrap res"><div class="card rs"><div class="cm">${cam(p<.5?'idle':'happy')}</div><div><p class="big">${n} / ${N}</p><h1>${g(p==1?'كاملة! فصيح يرقص الآن، ومن الأفضل ألا تري ذلك.':p>=.8?'رائعة! فصيح فخور جدًا بك.':p>=.5?'عمل جيد! جولة أخرى وستصبحين خبيرة.':'بداية شجاعة! اقرئي القاعدة ثم حاولي مرة أخرى.')}</h1>${k>S.had?`<p class="new">هدية جديدة لفصيح: ${G[k-1][0]}!</p>`:''}
+<div class="acts">${S.mode=='f'&&!bad().length?'':`<button class="btn hot" data-go="${S.mode}" data-id="${S.tid||''}">${I.fix}جولة أخرى</button>`}<a class="btn" href="#">كل الدروس</a></div></div></div>
+${m.length?`<section class="s"><h2>لنتعلم من هذه</h2><div class="miss">${m.map(l=>{const q=Q[l[0]];return `<div class="card"><b ${qd}>${esc(full(q))}</b><p>إجابتك: <s><bdi>${esc(l[2])}</bdi></s></p><p>${g(q.t.R[q.r][1])}</p></div>`}).join('')}</div></section>`:''}</div>`,'النتيجة | فصيح');if(!S.seen){S.seen=1;keep();fx.win()}}
+
+// ---------- events and routes (#lesson, #quiz, #result), so the phone's Back button works ----------
+$('app').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){fx.pop();begin(b.dataset.go,b.dataset.id)}else if(b.dataset.v!=null)answer(b.dataset.v,b);
+ else if(b.id=='hint'){if(!tries)mood('idle','همستُ لك بالتلميح… لا تخبري أحدًا!');tip();fx.pop()}
+ else if(b.id=='read')speak(done?full(cur):cur.s.replace('_',X.lang=='en'?'... blank ...':'...'));else if(b.id=='nx')next()};
+$('app').onsubmit=e=>{e.preventDefault();answer($('ans').value)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName=='INPUT'||location.hash!='#quiz')return;const b=document.querySelectorAll('.opts button')[e.key-1];if(b&&!b.disabled)b.click()});
+window.route=stay=>{const h=location.hash.slice(1),t=L(h);if(voice)speechSynthesis.cancel();
+ if(t)lesson(t);else if(h=='quiz'&&S&&S.i<S.ids.length)show();else if(h=='result'&&S&&S.i>=S.ids.length)result();else home();
+ if(stay!==true){scrollTo(0,0);if(stay)$('app').focus({preventScroll:true})}};
+addEventListener('hashchange',()=>route(1));route()}
+}

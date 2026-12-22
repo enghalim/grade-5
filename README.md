@@ -1,24 +1,33 @@
-# Grade 5
+# Grade 5 review games
 
-Free review games for Grade 5, with hints and explanations in Arabic.
+https://enghalim.github.io/grade-5/
 
-| Subject | Folder | Content |
-| --- | --- | --- |
-| English grammar | `english/` | 15 lessons, 467 questions, mixed exam, mistakes round |
+Free review games for Grade 5, with hints and explanations in Arabic. Plain HTML, CSS and JavaScript: no server, no accounts, no tracking. Progress stays in each player's browser.
 
-No build step and no server: open `index.html`, or host the folder on GitHub Pages.
-Progress is saved only in each player's browser.
-
-## Add questions
-Edit `english/data.js`. Each line is one question, and `_` marks the gap:
-
-- Choose: `sentence|answer|wrong;wrong;wrong|rule`
-- Write: `sentence|word in brackets|accepted answer;another|rule`
-
-`rule` is a code from that lesson's `R`, which holds its hint and explanation.
-Add new questions at the end of a list, because saved progress follows their order.
+| Path | What it is |
+| --- | --- |
+| `subjects.js` | The list of subjects on the home page |
+| `english/` | One folder per subject: `data.js` holds its lessons and questions |
+| `assets/app.js`, `assets/app.css`, `assets/camel.js` | The game, design and character that every subject shares |
+| `template/` | A small working subject to copy |
+| `tools/release.mjs` | Checks all questions, updates totals and refreshes browser caches |
 
 ## Add a subject
-Create a folder with its own `index.html`, then add a link to it in the main `index.html`.
 
-After changing `data.js`, raise the number in `data.js?v=2` in `english/index.html`, so browsers load the new questions.
+1. Copy `template/` to a new folder, such as `math/`.
+2. In its `data.js`, set `id` to the folder name and write the lessons. `lang`, `dir` and `voice` set the language of the questions.
+3. In its `index.html`, change the title and description, and delete the `noindex` line.
+4. Add a line to `subjects.js`.
+5. Run `node tools/release.mjs`, then commit and push.
+
+## Question format
+
+One question per line. `_` marks the gap; a question without `_` is asked as it is.
+
+- `m` (choose): `sentence|answer|wrong;wrong;wrong|rule`
+- `w` (write): `sentence|word in brackets, or empty|accepted answer;another|rule`
+
+`rule` is a code in the lesson's `R`, which holds `[hint, explanation]`.
+Add new questions at the end of a list and never reuse a lesson `id`, because saved progress follows their order.
+
+Arabic text is written to a girl. Words that change for a boy are listed in `MW` in `assets/app.js`.
