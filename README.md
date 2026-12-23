@@ -35,6 +35,7 @@ One question per line. `_` marks the gap; a question without `_` is asked as it 
 `rule` is a code in the lesson's `R`, which holds `[hint, explanation]`.
 Add new questions at the end of a list and never reuse a lesson `id`, because saved progress follows their order.
 
+Optional extras: `how` (steps: title, text, example), `demo` (solved examples), `paper` (writing or dictation practice) in a lesson; `texts` in the subject holds reading passages. A question may end with `|passage id|its own explanation`.
 `strict:1` in a lesson makes typed answers need the exact hamza.
 `e` (optional) lists the usual mistakes on the lesson card: `wrong|right`.
 `late:[a,b]` in a lesson moves the first `a` choose questions and `b` write questions to the end of it.
