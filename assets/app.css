@@ -191,3 +191,5 @@ section.s{padding-top:22px}section.s>h2,.ph h2{font-size:23px}.les{gap:8px}.le{g
 
 /* Cairo reads best at a heavier weight */
 [lang=ar-EG]:is(.rules span,.lh p,.tip p,.bub,.fb,.miss p,.le .ar,.hero p,.fact){font-weight:700}
+/* questions in Arabic need room for the vowel marks */
+:is(.sen,.rules b,.oops li)[lang=ar]{line-height:1.95;font-weight:700}.sen[lang=ar] .wd{line-height:1.8}.opts span[lang=ar]{font-size:21px;line-height:1.75;font-weight:700}.fm input[lang=ar]{font-weight:700}
